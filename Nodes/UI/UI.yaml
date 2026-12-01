@@ -3997,38 +3997,60 @@ Children:
         Type: BaseDataVariableType
         DataType: Size
         ModellingRule: Optional
-    - Name: Titulo
-      Type: Label
+    - Name: LogoBakels
+      Type: Image
       Children:
-      - Name: Text
+      - Name: Path
         Type: BaseDataVariableType
-        DataType: LocalizedText
-        Value: {"LocaleId":"en-US","Text":"MEZCLADORA MARION"}
+        DataType: ResourceUri
+        Value: "ns=7;%PROJECTDIR%/LOGO.png"
+      - Name: Width
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 360.0
+      - Name: Height
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 120.0
       - Name: LeftMargin
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 24.0
+        Value: 460.0
       - Name: TopMargin
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 18.0
-      - Name: FontSize
+        Value: 77.0
+    - Name: LogoFlex
+      Type: Image
+      Children:
+      - Name: Path
         Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=7;%PROJECTDIR%/logo_flex.png"
+      - Name: Width
+        Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 22.0
-      - Name: TextColor
-        Type: BaseDataVariableType
-        DataType: Color
+        Value: 180.0
+      - Name: Height
+        Type: BaseVariableType
+        DataType: Size
         ModellingRule: Optional
-        Value: "#ffffff"
-      - Name: FontWeight
-        Type: BaseDataVariableType
-        DataType: FontWeightEnum
+        Value: 30.0
+      - Name: LeftMargin
+        Type: BaseVariableType
+        DataType: Size
         ModellingRule: Optional
-        Value: 700
+        Value: 1030.0
+      - Name: TopMargin
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 730.0
     - Name: Tarjeta
       Type: Rectangle
       Children:
@@ -4390,6 +4412,85 @@ Children:
           DataType: Color
           ModellingRule: Optional
           Value: "#d7263d"
+    - Name: Desarrollado
+      Type: Label
+      Children:
+      - Name: Text
+        Type: BaseDataVariableType
+        DataType: LocalizedText
+        Value: {"LocaleId":"en-US","Text":"Desarrollado por"}
+      - Name: Width
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 1280.0
+      - Name: LeftMargin
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 320.0
+      - Name: TopMargin
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 740.0
+      - Name: FontSize
+        Type: BaseDataVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 14.0
+      - Name: TextColor
+        Type: BaseDataVariableType
+        DataType: Color
+        ModellingRule: Optional
+        Value: "#3b3b3b"
+      - Name: TextHorizontalAlignment
+        Type: BaseVariableType
+        DataType: TextHorizontalAlignment
+        ModellingRule: Optional
+        Value: 1
+      - Name: Height
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 20.0
+  - Name: Resolucion
+    Type: Label
+    Children:
+    - Name: Text
+      Type: BaseDataVariableType
+      DataType: LocalizedText
+      Value: {"LocaleId":"en-US","Text":"10\" · 1280 x 800 px"}
+    - Name: HorizontalAlignment
+      Type: BaseVariableType
+      DataType: HorizontalAlignment
+      ModellingRule: Optional
+      Value: 1
+    - Name: VerticalAlignment
+      Type: BaseVariableType
+      DataType: VerticalAlignment
+      ModellingRule: Optional
+      Value: 1
+    - Name: RightMargin
+      Type: BaseVariableType
+      DataType: Size
+      ModellingRule: Optional
+      Value: 6.0
+    - Name: BottomMargin
+      Type: BaseVariableType
+      DataType: Size
+      ModellingRule: Optional
+      Value: 4.0
+    - Name: FontSize
+      Type: BaseDataVariableType
+      DataType: Size
+      ModellingRule: Optional
+      Value: 11.0
+    - Name: TextColor
+      Type: BaseDataVariableType
+      DataType: Color
+      ModellingRule: Optional
+      Value: "#000000"
   - Name: SinConexion
     Type: Panel
     Children:
