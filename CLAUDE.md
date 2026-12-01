@@ -58,6 +58,8 @@ Preferred route: change the model and schema in Studio, then run `RecipesEditorL
 
 `MainWindow` (`UI/UI.yaml`, 1280x800) has a header, a left menu (`MenuLateral`) and `MainPanelLoader`. Each menu entry calls `ChangePanel` and compares `MainPanelLoader/CurrentPanel@BrowseName` with its page name to draw the active state, so renaming a page breaks its highlight. Pages in `UI/Screens/Screens.yaml`: `Principal` (mimic), `Recetas`, `Tendencias` (live), `Historial`, `Alarmas`. `LegacyRecipesEditor` and `ListaRecetas` are the earlier screens, kept but not referenced. Graphics are SVGs in `ProjectFiles/HMI`.
 
+A 7" variant (800x480) lives in `Nodes/UI/Pantalla7/Pantalla7.yaml`: `MainWindow7` and `Principal7`, `Recetas7`, `Tendencias7`, `Historial7`, `Alarmas7`, generated from the 10" design by `DOC/generar_7pulgadas.py` (geometry x0.625/x0.6, fonts x0.68, min 9; menu targets and highlight names get the `7` suffix; Ids are kept on rerun). Do not edit it by hand: change the 10" design, then rerun the script with Studio closed. Each presentation engine's `StartWindow` picks the size.
+
 The same `MainWindow` is served natively and by `WebPresentationEngine` on port 8443 (HTTP).
 
 In YAML, a property that carries a `DynamicLink` or converter child must **not** have `ModellingRule: Optional`; with it the runtime loads without errors but the binding is ignored. In `DataGrid` image columns, use `ValueMapConverter` and set `OrderBy`; an earlier version with `ConditionalConverter` and no `OrderBy` crashed the runtime when opening `Alarmas` (cause not isolated).

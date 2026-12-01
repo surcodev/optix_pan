@@ -197,7 +197,7 @@ Children:
   - Name: StartWindow
     Type: NodePointer
     DataType: NodeId
-    Value: "/Objects/temp1/UI/MainWindow"
+    Value: "/Objects/temp1/UI/Pantalla7/MainWindow7"
     Children:
     - Name: Kind
       Type: PropertyType
@@ -4833,6 +4833,7 @@ Children:
               DataType: UInt16
 - File: Screens/Screens.yaml
 - File: Keyboards/Keyboards.yaml
+- File: Pantalla7/Pantalla7.yaml
 - Name: WebPresentationEngine
   Type: ns=21;PresentationEngine
   Children:

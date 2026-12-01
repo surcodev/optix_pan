@@ -44,3 +44,33 @@ public class Tendencias : FTOptix.UI.Screen
 public class Alarmas : FTOptix.UI.Screen
 {
 }
+
+[MapType(NamespaceUri = "temp1", Guid = "3582504e0e534ce0a7b79e018f551bfc")]
+public class MainWindow7 : FTOptix.UI.Window
+{
+}
+
+[MapType(NamespaceUri = "temp1", Guid = "c20c84af2b264b0cabad9b55c6da52a2")]
+public class Principal7 : FTOptix.UI.Screen
+{
+}
+
+[MapType(NamespaceUri = "temp1", Guid = "c87276dcc5a846eebdfc8ac38faf07cf")]
+public class Recetas7 : FTOptix.UI.Screen
+{
+}
+
+[MapType(NamespaceUri = "temp1", Guid = "36be1dd2e1764a62865b28c51eca35d6")]
+public class Tendencias7 : FTOptix.UI.Screen
+{
+}
+
+[MapType(NamespaceUri = "temp1", Guid = "2d4af122b18b45e5a4326928e41cf85b")]
+public class Historial7 : FTOptix.UI.Screen
+{
+}
+
+[MapType(NamespaceUri = "temp1", Guid = "ce1b6877000d4e8badfef8c7c911c141")]
+public class Alarmas7 : FTOptix.UI.Screen
+{
+}

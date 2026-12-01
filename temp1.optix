@@ -125,15 +125,15 @@ Project:
    Module: FTOptix.ODBCStore.Net
    Version: 2.0
  Statistics:
-  TotalNodeCount: 9315
-  Objects: 1637
-  ObjectTypes: 8
-  Variables: 7627
+  TotalNodeCount: 17119
+  Objects: 3000
+  ObjectTypes: 14
+  Variables: 14045
   VariableTypes: 0
   DataTypes: 0
-  Methods: 43
-  References: 193
+  Methods: 60
+  References: 212
   ReferenceTypes: 0
-  Files: 29
+  Files: 30
  Nodes:
  - File: Nodes/temp1.yaml
