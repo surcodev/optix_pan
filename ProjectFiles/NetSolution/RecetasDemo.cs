@@ -40,7 +40,7 @@ public class RecetasDemo : BaseNetLogic
         schema = Project.Current.Get<RecipeSchema>("Recipes/SchemaBatidora");
         editModel = schema.Get("EditModel");
         proceso = Project.Current.Get("Model/Proceso");
-        store = Project.Current.Get<Store>("DataStores/DB_SQLSERVER");
+        store = Project.Current.Get<Store>("DataStores/DB");
 
         foreach (var nombre in Tiempos)
         {

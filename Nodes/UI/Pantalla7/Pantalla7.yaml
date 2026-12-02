@@ -10725,7 +10725,7 @@ Children:
       - Name: Model
         Type: NodePointer
         DataType: NodeId
-        Value: "/Objects/temp1/DataStores/DB_SQLSERVER"
+        Value: "/Objects/temp1/DataStores/DB"
         Children:
         - Name: ItemKind
           Type: PropertyType
@@ -14703,7 +14703,7 @@ Children:
       - Name: Model
         Type: NodePointer
         DataType: NodeId
-        Value: "/Objects/temp1/DataStores/DB_SQLSERVER"
+        Value: "/Objects/temp1/DataStores/DB"
         Children:
         - Name: ItemKind
           Type: PropertyType
@@ -15676,7 +15676,7 @@ Children:
       - Name: Model
         Type: NodePointer
         DataType: NodeId
-        Value: "/Objects/temp1/DataStores/DB_SQLSERVER"
+        Value: "/Objects/temp1/DataStores/DB"
         Children:
         - Name: ItemKind
           Type: PropertyType
@@ -17433,7 +17433,7 @@ Children:
       - Name: Model
         Type: NodePointer
         DataType: NodeId
-        Value: "/Objects/temp1/DataStores/DB_SQLSERVER"
+        Value: "/Objects/temp1/DataStores/DB"
         Children:
         - Name: ItemKind
           Type: PropertyType
@@ -31637,7 +31637,7 @@ Children:
       - Name: Model
         Type: NodePointer
         DataType: NodeId
-        Value: "/Objects/temp1/DataStores/DB_SQLSERVER"
+        Value: "/Objects/temp1/DataStores/DB"
         Children:
         - Name: ItemKind
           Type: PropertyType

@@ -33,7 +33,7 @@ This only checks and builds the C# (output in `NetSolution/bin`). It does not va
 ### Recipe data flow
 
 ```
-DataStores/DB_SQLSERVER (SQL Server table "SchemaBatidora")
+DataStores/DB (SQLite table "SchemaBatidora")
       ^  SaveToDB   |  SelectFromDB / ComboBox selection
       |             v
 Recipes/SchemaBatidora/EditModel  <-- editable controls, via alias {SchemaBatidora}/...
@@ -45,7 +45,7 @@ Model/Receta (schema TargetNode)  <-- "current value" labels, direct absolute pa
 `ApplyFromDB` copies from the DB straight to `Model/Receta`, bypassing `EditModel`. `Model/Receta` is the stand-in for the PLC: "LoadFromPLC" reads those plain model variables, as no communication driver is configured (`CommDrivers` is empty).
 
 - The project-level `SchemaBatidora` alias (end of `Nodes/temp1.yaml`) points to `Recipes/SchemaBatidora/EditModel`. The generated editor controls rely on it, and its name must equal the schema name.
-- All recipes, trends, alarms and recipe history live in `DataStores/DB_SQLSERVER` (ODBC, DSN `FlexDSN`, SQL Server database `optix`; DDL in `DOC/SQLServer_MixerMarion.sql`). The password is stored as an encrypted `SecretValue`; a copy of the project outside Studio's emulator cannot decrypt it. `DataStores/DB` (SQLite) is the previous store, kept but unused. Optix translates `LIMIT` for SQL Server. Retentivity covers only `Security` and `Alarms`, so `Model/Receta` and `Model/Proceso` are not persisted; `RecetasDemo` reapplies `BPE-M-18-C-4` at start.
+- **Branch `sqlite-local`:** all recipes, trends, alarms and recipe history live in `DataStores/DB` (SQLite, a local file the runtime creates on first start; no server needed). `RegistroProceso` has `RecordLimit` 100000 (~27 h at 1 s) so `Historial` can cover 24 h. `DataStores/DB_SQLSERVER` (ODBC, DSN `FlexDSN`, SQL Server database `optix`; DDL in `DOC/SQLServer_MixerMarion.sql`) is kept but unused here; branch `main` uses it. To switch stores, change every `/Objects/temp1/DataStores/...` pointer in `Nodes/` and the `Get<Store>(...)` paths in `RecetasDemo.cs`, `HistorialProceso.cs` and `MonitorBaseDatos.cs`. Retentivity covers only `Security` and `Alarms`, so `Model/Receta` and `Model/Proceso` are not persisted; `RecetasDemo` reapplies `BPE-M-18-C-4` at start.
 - Table columns are `Name` (the recipe key) plus one `/`-prefixed column per parameter, e.g. `"/NombreReceta"`. They must be quoted in SQL.
 
 ### Adding or renaming a recipe parameter
@@ -78,7 +78,7 @@ Both presentation engines start as `Anonymous`. `MainWindow/Login` is a full-win
 
 ### Database connection monitor
 
-`NetLogic/MonitorBaseDatos` runs `SELECT COUNT(*) FROM "SchemaBatidora"` on `DB_SQLSERVER` every 5 s on a worker thread (never overlapping; a dead server blocks for the ODBC login timeout) and writes its own variables `Desconectada`, `Mensaje` and `UltimaConexion`. `MainWindow/SinConexion`, the last child of `MainWindow` so it covers the login too, binds `Visible` to `Desconectada` and blocks the whole UI; its button calls `Reintentar`. If the store is renamed or swapped, update the path in `MonitorBaseDatos.cs`.
+`NetLogic/MonitorBaseDatos` runs `SELECT COUNT(*) FROM "SchemaBatidora"` on `DB` every 5 s on a worker thread (never overlapping; with ODBC a dead server blocks for the login timeout) and writes its own variables `Desconectada`, `Mensaje` and `UltimaConexion`. `MainWindow/SinConexion`, the last child of `MainWindow` so it covers the login too, binds `Visible` to `Desconectada` and blocks the whole UI; its button calls `Reintentar`. If the store is renamed or swapped, update the path in `MonitorBaseDatos.cs`.
 
 ### NetLogic
 

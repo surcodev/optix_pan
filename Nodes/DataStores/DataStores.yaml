@@ -130,7 +130,7 @@ Children:
       - Name: RecordLimit
         Type: BaseDataVariableType
         DataType: UInt32
-        Value: 5000
+        Value: 100000
     - Name: RegistroAlarmas
       Type: SQLiteStoreTable
       Children:

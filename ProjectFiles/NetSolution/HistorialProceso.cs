@@ -55,7 +55,7 @@ public class HistorialProceso : BaseNetLogic
         graficos = new[] { pagina.Get<Trend>("Digital/Grafico"), pagina.Get<Trend>("Cronos/Grafico") };
         calDesde = new Calendario(pagina.Get("Fechas/Desde"));
         calHasta = new Calendario(pagina.Get("Fechas/Hasta"));
-        store = Project.Current.Get<Store>("DataStores/DB_SQLSERVER");
+        store = Project.Current.Get<Store>("DataStores/DB");
 
         // Solo el grupo Administradores descarga Excel y PDF
         bool admin = GestionUsuarios.EsAdministrador(Session.User);

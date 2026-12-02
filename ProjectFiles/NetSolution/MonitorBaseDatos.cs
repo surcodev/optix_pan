@@ -10,7 +10,7 @@ using UAManagedCore;
 #endregion
 
 /// <summary>
-/// Vigila la conexión con la base de datos (DataStores/DB_SQLSERVER).
+/// Vigila la conexión con la base de datos (DataStores/DB, SQLite local).
 /// Cada 5 s hace una consulta liviana en otro hilo y publica el resultado en sus variables:
 /// Desconectada (bloquea la interfaz con el panel MainWindow/SinConexion), Mensaje y UltimaConexion.
 /// </summary>
@@ -27,7 +27,7 @@ public class MonitorBaseDatos : BaseNetLogic
 
     public override void Start()
     {
-        store = Project.Current.Get<Store>("DataStores/DB_SQLSERVER");
+        store = Project.Current.Get<Store>("DataStores/DB");
         Escribir("Desconectada", false);
         Escribir("Mensaje", "");
         Escribir("UltimaConexion", "");
@@ -60,7 +60,7 @@ public class MonitorBaseDatos : BaseNetLogic
         {
             string error = null;
             if (store == null)
-                error = "No existe DataStores/DB_SQLSERVER en el proyecto.";
+                error = "No existe DataStores/DB en el proyecto.";
             else
             {
                 try
@@ -101,8 +101,7 @@ public class MonitorBaseDatos : BaseNetLogic
 
     private void Desconectada(string error)
     {
-        string dsn = Convert.ToString(store?.GetVariable("DSN")?.Value?.Value ?? "");
-        Escribir("Mensaje", "No responde el servidor del origen de datos ODBC \"" + dsn + "\". Revise la red y que SQL Server esté en marcha.");
+        Escribir("Mensaje", "No se puede abrir la base de datos SQLite local (DataStores/DB): " + error);
         Escribir("UltimaConexion", ultimaConexion == default
             ? "Sin conexión desde que se inició la aplicación."
             : "Última conexión correcta: " + ultimaConexion.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture));
