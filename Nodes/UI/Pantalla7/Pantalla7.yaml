@@ -6964,6 +6964,112 @@ Children:
         DataType: Color
         ModellingRule: Optional
         Value: "#6b7a87"
+    - Name: CicloGeneral
+      Type: Rectangle
+      Children:
+      - Name: Width
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 89.0
+      - Name: Height
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 32.0
+      - Name: LeftMargin
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 342.0
+      - Name: TopMargin
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 6.0
+      - Name: FillColor
+        Type: BaseDataVariableType
+        DataType: Color
+        ModellingRule: Optional
+        Value: "#eef1f4"
+      - Name: BorderColor
+        Type: BaseDataVariableType
+        DataType: Color
+        ModellingRule: Optional
+        Value: "#c3ccd4"
+      - Name: BorderThickness
+        Type: BaseDataVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 1.0
+      - Name: CornerRadius
+        Type: BaseDataVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 2.0
+      - Name: Titulo
+        Type: Label
+        Children:
+        - Name: Text
+          Type: BaseDataVariableType
+          DataType: LocalizedText
+          Value: {"LocaleId":"en-US","Text":"Tiempo de ciclo"}
+        - Name: HorizontalAlignment
+          Type: BaseVariableType
+          DataType: HorizontalAlignment
+          ModellingRule: Optional
+          Value: 2
+        - Name: TopMargin
+          Type: BaseVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 3.0
+        - Name: FontSize
+          Type: BaseDataVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 9.0
+        - Name: TextColor
+          Type: BaseDataVariableType
+          DataType: Color
+          ModellingRule: Optional
+          Value: "#8a96a0"
+      - Name: Valor
+        Type: Label
+        Children:
+        - Name: Text
+          Type: BaseDataVariableType
+          DataType: LocalizedText
+          Children:
+          - Name: DynamicLink
+            Type: DynamicLink
+            DataType: NodePath
+            Value: "/Objects/temp1/Model/Proceso/CronoCicloTxt"
+        - Name: HorizontalAlignment
+          Type: BaseVariableType
+          DataType: HorizontalAlignment
+          ModellingRule: Optional
+          Value: 2
+        - Name: TopMargin
+          Type: BaseVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 13.0
+        - Name: FontSize
+          Type: BaseDataVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 14.0
+        - Name: FontWeight
+          Type: BaseDataVariableType
+          DataType: FontWeightEnum
+          ModellingRule: Optional
+          Value: 700
+        - Name: TextColor
+          Type: BaseDataVariableType
+          DataType: Color
+          ModellingRule: Optional
+          Value: "#6b7a87"
     - Name: Demo
       Type: Rectangle
       Children:
@@ -11950,6 +12056,35 @@ Children:
               DataType: DynamicLinkMode
               ModellingRule: Optional
               Value: 2
+        - Name: Enabled
+          Type: BaseDataVariableType
+          DataType: Boolean
+          Value: true
+          Children:
+          - Name: ConditionalConverter1
+            Type: ConditionalConverter
+            Children:
+            - Name: Condition
+              Type: BaseDataVariableType
+              DataType: Boolean
+              ReferenceType: HasSource
+              Children:
+              - Name: DynamicLink
+                Type: DynamicLink
+                DataType: NodePath
+                Value: "{SchemaBatidora}/Carga_ModoOperador"
+            - Name: TrueValue
+              Type: BaseDataVariableType
+              DataType: Boolean
+              ReferenceType: HasParameter
+              ModellingRule: Optional
+              Value: false
+            - Name: FalseValue
+              Type: BaseDataVariableType
+              DataType: Boolean
+              ReferenceType: HasParameter
+              ModellingRule: Optional
+              Value: true
         - Name: Width
           Type: BaseVariableType
           DataType: Size
@@ -12014,6 +12149,35 @@ Children:
               DataType: DynamicLinkMode
               ModellingRule: Optional
               Value: 2
+        - Name: Enabled
+          Type: BaseDataVariableType
+          DataType: Boolean
+          Value: true
+          Children:
+          - Name: ConditionalConverter1
+            Type: ConditionalConverter
+            Children:
+            - Name: Condition
+              Type: BaseDataVariableType
+              DataType: Boolean
+              ReferenceType: HasSource
+              Children:
+              - Name: DynamicLink
+                Type: DynamicLink
+                DataType: NodePath
+                Value: "{SchemaBatidora}/Carga_ModoOperador"
+            - Name: TrueValue
+              Type: BaseDataVariableType
+              DataType: Boolean
+              ReferenceType: HasParameter
+              ModellingRule: Optional
+              Value: false
+            - Name: FalseValue
+              Type: BaseDataVariableType
+              DataType: Boolean
+              ReferenceType: HasParameter
+              ModellingRule: Optional
+              Value: true
         - Name: Width
           Type: BaseVariableType
           DataType: Size
@@ -15687,7 +15851,7 @@ Children:
       - Name: Query
         Type: BaseDataVariableType
         DataType: String
-        Value: "SELECT LocalTimestamp, M1, M2, SC1, V1, SI1, CronoM2, CronoM3, CronoM4 FROM \"RegistroProceso\" ORDER BY LocalTimestamp DESC LIMIT 100"
+        Value: "SELECT LocalTimestamp, M1, M2, SC1, V1, SI1 FROM \"RegistroProceso\" ORDER BY LocalTimestamp DESC LIMIT 100"
       - Name: Columns
         Type: BaseObjectType
         Children:
@@ -15733,11 +15897,11 @@ Children:
           - Name: Title
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"M1"}
+            Value: {"LocaleId":"en-US","Text":"Motor Tamiz (M1)"}
           - Name: Width
             Type: BaseDataVariableType
             DataType: Size
-            Value: 58.0
+            Value: -1.0
           - Name: Visible
             Type: BaseDataVariableType
             DataType: Boolean
@@ -15765,17 +15929,45 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "{Item}/M1"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Children:
+              - Name: ConditionalConverter1
+                Type: ConditionalConverter
+                Children:
+                - Name: Condition
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/M1"
+                - Name: TrueValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#2e9e5b"
+                - Name: FalseValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#9aa5ae"
         - Name: M2
           Type: DataGridColumn
           Children:
           - Name: Title
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"M2"}
+            Value: {"LocaleId":"en-US","Text":"Motor Mezclador (M2)"}
           - Name: Width
             Type: BaseDataVariableType
             DataType: Size
-            Value: 58.0
+            Value: -1.0
           - Name: Visible
             Type: BaseDataVariableType
             DataType: Boolean
@@ -15803,17 +15995,45 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "{Item}/M2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Children:
+              - Name: ConditionalConverter1
+                Type: ConditionalConverter
+                Children:
+                - Name: Condition
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/M2"
+                - Name: TrueValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#2e9e5b"
+                - Name: FalseValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#9aa5ae"
         - Name: SC1
           Type: DataGridColumn
           Children:
           - Name: Title
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"SC1"}
+            Value: {"LocaleId":"en-US","Text":"Sensor Capacitivo Descarga (SC1)"}
           - Name: Width
             Type: BaseDataVariableType
             DataType: Size
-            Value: 58.0
+            Value: -1.0
           - Name: Visible
             Type: BaseDataVariableType
             DataType: Boolean
@@ -15841,17 +16061,45 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "{Item}/SC1"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Children:
+              - Name: ConditionalConverter1
+                Type: ConditionalConverter
+                Children:
+                - Name: Condition
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/SC1"
+                - Name: TrueValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#2e9e5b"
+                - Name: FalseValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#9aa5ae"
         - Name: V1
           Type: DataGridColumn
           Children:
           - Name: Title
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"V1"}
+            Value: {"LocaleId":"en-US","Text":"Válvula Descarga"}
           - Name: Width
             Type: BaseDataVariableType
             DataType: Size
-            Value: 58.0
+            Value: -1.0
           - Name: Visible
             Type: BaseDataVariableType
             DataType: Boolean
@@ -15879,17 +16127,45 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "{Item}/V1"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Children:
+              - Name: ConditionalConverter1
+                Type: ConditionalConverter
+                Children:
+                - Name: Condition
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/V1"
+                - Name: TrueValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#2e9e5b"
+                - Name: FalseValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#9aa5ae"
         - Name: SI1
           Type: DataGridColumn
           Children:
           - Name: Title
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"SI1"}
+            Value: {"LocaleId":"en-US","Text":"Sensor Inductivo Tapa Bin (SI3)"}
           - Name: Width
             Type: BaseDataVariableType
             DataType: Size
-            Value: 58.0
+            Value: -1.0
           - Name: Visible
             Type: BaseDataVariableType
             DataType: Boolean
@@ -15917,162 +16193,34 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "{Item}/SI1"
-        - Name: CronoM2
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Crono M2 (min)"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: -1.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-            Value: 1
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-            Value: 2
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/CronoM2"
-          - Name: DataItemTemplate
-            Type: DataGridLabelItemTemplate
-            Children:
-            - Name: Text
+            - Name: TextColor
               Type: BaseDataVariableType
-              DataType: LocalizedText
+              DataType: Color
               Children:
-              - Name: StringFormatter1
-                Type: StringFormatter
+              - Name: ConditionalConverter1
+                Type: ConditionalConverter
                 Children:
-                - Name: Format
+                - Name: Condition
                   Type: BaseDataVariableType
-                  DataType: LocalizedText
-                  ReferenceType: HasParameter
-                  ModellingRule: Optional
-                  Value: {"LocaleId":"en-US","Text":"{0:n2}"}
-                - Name: Source0
-                  Type: BaseDataVariableType
-                  DataType: BaseDataType
+                  DataType: Boolean
                   ReferenceType: HasSource
                   Children:
                   - Name: DynamicLink
                     Type: DynamicLink
                     DataType: NodePath
-                    Value: "{Item}/CronoM2"
-        - Name: CronoM3
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Crono M3 (min)"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: -1.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-            Value: 1
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-            Value: 2
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/CronoM3"
-          - Name: DataItemTemplate
-            Type: DataGridLabelItemTemplate
-            Children:
-            - Name: Text
-              Type: BaseDataVariableType
-              DataType: LocalizedText
-              Children:
-              - Name: StringFormatter1
-                Type: StringFormatter
-                Children:
-                - Name: Format
+                    Value: "{Item}/SI1"
+                - Name: TrueValue
                   Type: BaseDataVariableType
-                  DataType: LocalizedText
+                  DataType: Color
                   ReferenceType: HasParameter
                   ModellingRule: Optional
-                  Value: {"LocaleId":"en-US","Text":"{0:n2}"}
-                - Name: Source0
+                  Value: "#2e9e5b"
+                - Name: FalseValue
                   Type: BaseDataVariableType
-                  DataType: BaseDataType
-                  ReferenceType: HasSource
-                  Children:
-                  - Name: DynamicLink
-                    Type: DynamicLink
-                    DataType: NodePath
-                    Value: "{Item}/CronoM3"
-        - Name: CronoM4
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Crono M4 (min)"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: -1.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-            Value: 1
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-            Value: 2
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/CronoM4"
-          - Name: DataItemTemplate
-            Type: DataGridLabelItemTemplate
-            Children:
-            - Name: Text
-              Type: BaseDataVariableType
-              DataType: LocalizedText
-              Children:
-              - Name: StringFormatter1
-                Type: StringFormatter
-                Children:
-                - Name: Format
-                  Type: BaseDataVariableType
-                  DataType: LocalizedText
+                  DataType: Color
                   ReferenceType: HasParameter
                   ModellingRule: Optional
-                  Value: {"LocaleId":"en-US","Text":"{0:n2}"}
-                - Name: Source0
-                  Type: BaseDataVariableType
-                  DataType: BaseDataType
-                  ReferenceType: HasSource
-                  Children:
-                  - Name: DynamicLink
-                    Type: DynamicLink
-                    DataType: NodePath
-                    Value: "{Item}/CronoM4"
+                  Value: "#9aa5ae"
       - Name: SelectedItem
         Type: NodePointer
         DataType: NodeId
@@ -17444,7 +17592,7 @@ Children:
       - Name: Query
         Type: BaseDataVariableType
         DataType: String
-        Value: "SELECT LocalTimestamp, M1, M2, SC1, V1, SI1, CronoM2, CronoM3, CronoM4 FROM \"RegistroProceso\" ORDER BY LocalTimestamp DESC LIMIT 1"
+        Value: "SELECT LocalTimestamp, M1, M2, SC1, V1, SI1 FROM \"RegistroProceso\" ORDER BY LocalTimestamp DESC LIMIT 1"
       - Name: Columns
         Type: BaseObjectType
         Children:
@@ -17490,11 +17638,11 @@ Children:
           - Name: Title
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"M1"}
+            Value: {"LocaleId":"en-US","Text":"Motor Tamiz (M1)"}
           - Name: Width
             Type: BaseDataVariableType
             DataType: Size
-            Value: 58.0
+            Value: -1.0
           - Name: Visible
             Type: BaseDataVariableType
             DataType: Boolean
@@ -17522,17 +17670,45 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "{Item}/M1"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Children:
+              - Name: ConditionalConverter1
+                Type: ConditionalConverter
+                Children:
+                - Name: Condition
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/M1"
+                - Name: TrueValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#2e9e5b"
+                - Name: FalseValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#9aa5ae"
         - Name: M2
           Type: DataGridColumn
           Children:
           - Name: Title
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"M2"}
+            Value: {"LocaleId":"en-US","Text":"Motor Mezclador (M2)"}
           - Name: Width
             Type: BaseDataVariableType
             DataType: Size
-            Value: 58.0
+            Value: -1.0
           - Name: Visible
             Type: BaseDataVariableType
             DataType: Boolean
@@ -17560,17 +17736,45 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "{Item}/M2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Children:
+              - Name: ConditionalConverter1
+                Type: ConditionalConverter
+                Children:
+                - Name: Condition
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/M2"
+                - Name: TrueValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#2e9e5b"
+                - Name: FalseValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#9aa5ae"
         - Name: SC1
           Type: DataGridColumn
           Children:
           - Name: Title
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"SC1"}
+            Value: {"LocaleId":"en-US","Text":"Sensor Capacitivo Descarga (SC1)"}
           - Name: Width
             Type: BaseDataVariableType
             DataType: Size
-            Value: 58.0
+            Value: -1.0
           - Name: Visible
             Type: BaseDataVariableType
             DataType: Boolean
@@ -17598,17 +17802,45 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "{Item}/SC1"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Children:
+              - Name: ConditionalConverter1
+                Type: ConditionalConverter
+                Children:
+                - Name: Condition
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/SC1"
+                - Name: TrueValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#2e9e5b"
+                - Name: FalseValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#9aa5ae"
         - Name: V1
           Type: DataGridColumn
           Children:
           - Name: Title
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"V1"}
+            Value: {"LocaleId":"en-US","Text":"Válvula Descarga"}
           - Name: Width
             Type: BaseDataVariableType
             DataType: Size
-            Value: 58.0
+            Value: -1.0
           - Name: Visible
             Type: BaseDataVariableType
             DataType: Boolean
@@ -17636,17 +17868,45 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "{Item}/V1"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Children:
+              - Name: ConditionalConverter1
+                Type: ConditionalConverter
+                Children:
+                - Name: Condition
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/V1"
+                - Name: TrueValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#2e9e5b"
+                - Name: FalseValue
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: "#9aa5ae"
         - Name: SI1
           Type: DataGridColumn
           Children:
           - Name: Title
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"SI1"}
+            Value: {"LocaleId":"en-US","Text":"Sensor Inductivo Tapa Bin (SI3)"}
           - Name: Width
             Type: BaseDataVariableType
             DataType: Size
-            Value: 58.0
+            Value: -1.0
           - Name: Visible
             Type: BaseDataVariableType
             DataType: Boolean
@@ -17674,162 +17934,34 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "{Item}/SI1"
-        - Name: CronoM2
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Crono M2 (min)"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: -1.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-            Value: 1
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-            Value: 2
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/CronoM2"
-          - Name: DataItemTemplate
-            Type: DataGridLabelItemTemplate
-            Children:
-            - Name: Text
+            - Name: TextColor
               Type: BaseDataVariableType
-              DataType: LocalizedText
+              DataType: Color
               Children:
-              - Name: StringFormatter1
-                Type: StringFormatter
+              - Name: ConditionalConverter1
+                Type: ConditionalConverter
                 Children:
-                - Name: Format
+                - Name: Condition
                   Type: BaseDataVariableType
-                  DataType: LocalizedText
-                  ReferenceType: HasParameter
-                  ModellingRule: Optional
-                  Value: {"LocaleId":"en-US","Text":"{0:n2}"}
-                - Name: Source0
-                  Type: BaseDataVariableType
-                  DataType: BaseDataType
+                  DataType: Boolean
                   ReferenceType: HasSource
                   Children:
                   - Name: DynamicLink
                     Type: DynamicLink
                     DataType: NodePath
-                    Value: "{Item}/CronoM2"
-        - Name: CronoM3
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Crono M3 (min)"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: -1.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-            Value: 1
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-            Value: 2
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/CronoM3"
-          - Name: DataItemTemplate
-            Type: DataGridLabelItemTemplate
-            Children:
-            - Name: Text
-              Type: BaseDataVariableType
-              DataType: LocalizedText
-              Children:
-              - Name: StringFormatter1
-                Type: StringFormatter
-                Children:
-                - Name: Format
+                    Value: "{Item}/SI1"
+                - Name: TrueValue
                   Type: BaseDataVariableType
-                  DataType: LocalizedText
+                  DataType: Color
                   ReferenceType: HasParameter
                   ModellingRule: Optional
-                  Value: {"LocaleId":"en-US","Text":"{0:n2}"}
-                - Name: Source0
+                  Value: "#2e9e5b"
+                - Name: FalseValue
                   Type: BaseDataVariableType
-                  DataType: BaseDataType
-                  ReferenceType: HasSource
-                  Children:
-                  - Name: DynamicLink
-                    Type: DynamicLink
-                    DataType: NodePath
-                    Value: "{Item}/CronoM3"
-        - Name: CronoM4
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Crono M4 (min)"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: -1.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-            Value: 1
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-            Value: 2
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/CronoM4"
-          - Name: DataItemTemplate
-            Type: DataGridLabelItemTemplate
-            Children:
-            - Name: Text
-              Type: BaseDataVariableType
-              DataType: LocalizedText
-              Children:
-              - Name: StringFormatter1
-                Type: StringFormatter
-                Children:
-                - Name: Format
-                  Type: BaseDataVariableType
-                  DataType: LocalizedText
+                  DataType: Color
                   ReferenceType: HasParameter
                   ModellingRule: Optional
-                  Value: {"LocaleId":"en-US","Text":"{0:n2}"}
-                - Name: Source0
-                  Type: BaseDataVariableType
-                  DataType: BaseDataType
-                  ReferenceType: HasSource
-                  Children:
-                  - Name: DynamicLink
-                    Type: DynamicLink
-                    DataType: NodePath
-                    Value: "{Item}/CronoM4"
+                  Value: "#9aa5ae"
       - Name: SelectedItem
         Type: NodePointer
         DataType: NodeId

@@ -65,6 +65,10 @@ Children:
   Type: BaseDataVariableType
   DataType: String
   Value: "00:00"
+- Name: CronoCicloTxt
+  Type: BaseDataVariableType
+  DataType: String
+  Value: "00:00"
 - Name: ObjetivoMezclaTxt
   Type: BaseDataVariableType
   DataType: String

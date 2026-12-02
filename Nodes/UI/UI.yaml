@@ -197,7 +197,7 @@ Children:
   - Name: StartWindow
     Type: NodePointer
     DataType: NodeId
-    Value: "/Objects/temp1/UI/Pantalla7/MainWindow7"
+    Value: "/Objects/temp1/UI/MainWindow"
     Children:
     - Name: Kind
       Type: PropertyType
