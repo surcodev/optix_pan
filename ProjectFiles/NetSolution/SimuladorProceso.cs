@@ -33,6 +33,8 @@ public class SimuladorProceso : BaseNetLogic
     private int estado, ticks;
     private double nivel, nivelIbc, segundosFase, minutosProceso, crono, cronoChopper, segundosVs1, angulo;
     private double segundosBloqueoTamizado, segundosBloqueoDescarga;
+    // Tiempo de proceso desde Tamizado hasta el fin de la descarga; queda fijo al terminar el batch
+    private double segundosCiclo;
     private bool chopperHecho, noTamConfirmada;
     private bool m1, m2, m3, m4, v1, vs1, suspendido;
 
@@ -158,6 +160,9 @@ public class SimuladorProceso : BaseNetLogic
         m1 = m2 = m3 = m4 = v1 = suspendido = false;
         segundosBloqueoTamizado = Math.Max(0, segundosBloqueoTamizado - PeriodoSeg);
         segundosBloqueoDescarga = Math.Max(0, segundosBloqueoDescarga - PeriodoSeg);
+
+        if (estado != Reposo)
+            segundosCiclo += dt;
 
         switch (estado)
         {
@@ -285,7 +290,7 @@ public class SimuladorProceso : BaseNetLogic
     private void Reposar()
     {
         estado = Reposo;
-        nivel = nivelIbc = crono = cronoChopper = minutosProceso = segundosFase = segundosVs1 = 0;
+        nivel = nivelIbc = crono = cronoChopper = minutosProceso = segundosFase = segundosVs1 = segundosCiclo = 0;
         segundosBloqueoTamizado = segundosBloqueoDescarga = 0;
         chopperHecho = noTamConfirmada = false;
     }
@@ -333,6 +338,7 @@ public class SimuladorProceso : BaseNetLogic
         Escribir("CronoMezclaTxt", MinSeg(crono));
         Escribir("CronoChopperTxt", MinSeg(cronoChopper));
         Escribir("CronoDescargaTxt", MinSeg(estado == Descarga ? segundosFase / 60.0 : 0));
+        Escribir("CronoCicloTxt", MinSeg(segundosCiclo / 60.0));
         Escribir("ObjetivoMezclaTxt", "de " + MinSeg(total));
         Escribir("ObjetivoChopperTxt", "de " + MinSeg(RecetaNum("Chopper_MinutosUso")));
         Escribir("ObjetivoDescargaTxt", "mín. " + MinSeg(RecetaNum("Descarga_TiempoMinMin")));

@@ -33,8 +33,11 @@ public class HistorialProceso : BaseNetLogic
     // Columna de la base y título en Excel
     private static readonly (string Columna, string Titulo)[] Columnas =
     {
-        ("LocalTimestamp", "Fecha y hora"), ("M1", "M1 Tamiz"), ("M2", "M2 Mezclador"), ("SC1", "SC1 Producto"), ("V1", "V1 Descarga"), ("SI1", "SI1 Manguera"),
-        ("CronoM2", "Cronómetro M2 (min)"), ("CronoM3", "Cronómetro M3 (min)"), ("CronoM4", "Cronómetro M4 (min)"),
+        // Mismo orden y títulos que las columnas de GridDatos en Tendencias e Historial
+        ("LocalTimestamp", "Fecha y hora"), ("M1", "Motor Tamiz (M1)"), ("M2", "Motor Mezclador (M2)"),
+        ("CronoM2", "Cronómetro Motor Mezclador (M2)"), ("CronoM3", "Cronómetro Motor Chopper (M3)"),
+        ("CronoM4", "Cronómetro Motor Chopper (M4)"), ("SC1", "Sensor Capacitivo Descarga (SC1)"),
+        ("V1", "Válvula Descarga"), ("SI1", "Sensor Inductivo Tapa Bin (SI3)"),
     };
 
     private Trend[] graficos;
@@ -383,7 +386,7 @@ public class HistorialProceso : BaseNetLogic
         using (var salida = new StreamWriter(zip.CreateEntry("xl/worksheets/sheet1.xml").Open(), new UTF8Encoding(false)))
         {
             salida.Write(Xml + $"<worksheet xmlns=\"{Hoja}\"><sheetViews><sheetView workbookViewId=\"0\"><pane ySplit=\"1\" topLeftCell=\"A2\" activePane=\"bottomLeft\" state=\"frozen\"/></sheetView></sheetViews>" +
-                "<cols><col min=\"1\" max=\"1\" width=\"20\" customWidth=\"1\"/><col min=\"2\" max=\"6\" width=\"16\" customWidth=\"1\"/><col min=\"7\" max=\"9\" width=\"24\" customWidth=\"1\"/></cols><sheetData><row>");
+                "<cols><col min=\"1\" max=\"1\" width=\"20\" customWidth=\"1\"/><col min=\"2\" max=\"9\" width=\"32\" customWidth=\"1\"/></cols><sheetData><row>");
             foreach (var c in Columnas)
                 salida.Write(Celda(c.Titulo, 1));
             salida.Write("</row>");
@@ -391,7 +394,8 @@ public class HistorialProceso : BaseNetLogic
             {
                 salida.Write("<row>" + Numero(Fecha(filas[f, 0]).ToOADate(), 2));
                 for (int c = 1; c < columnas; c++)
-                    salida.Write(filas[f, c] == null ? "<c/>" : Numero(Convert.ToDouble(filas[f, c], CultureInfo.InvariantCulture), c > 5 ? 3 : 0));
+                    salida.Write(filas[f, c] == null ? "<c/>" : Numero(Convert.ToDouble(filas[f, c], CultureInfo.InvariantCulture),
+                        Columnas[c].Columna.StartsWith("Crono") ? 3 : 0));
                 salida.Write("</row>");
             }
             salida.Write($"</sheetData><autoFilter ref=\"A1:{ultima}{total + 1}\"/></worksheet>");

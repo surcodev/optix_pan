@@ -27,6 +27,7 @@ public class RecetasDemo : BaseNetLogic
 
     private readonly object bloqueo = new object();
     private readonly List<IUAVariable> observadas = new List<IUAVariable>();
+    private IUAVariable modoOperador;
     private DelayedTask arranque, limpiarMensaje;
     private int intentos;
     private RecipeSchema schema;
@@ -49,6 +50,10 @@ public class RecetasDemo : BaseNetLogic
             observadas.Add(variable);
         }
 
+        // "o toda la carga" implica que M2 gira en la carga
+        modoOperador = editModel.GetVariable("Carga_ModoOperador");
+        modoOperador.VariableChange += AlCambiarModoOperador;
+
         CerrarFormulario();
         Programar(500);
     }
@@ -57,6 +62,8 @@ public class RecetasDemo : BaseNetLogic
     {
         foreach (var variable in observadas)
             variable.VariableChange -= AlCambiarTiempo;
+        if (modoOperador != null)
+            modoOperador.VariableChange -= AlCambiarModoOperador;
         arranque?.Dispose();
         limpiarMensaje?.Dispose();
     }
@@ -275,6 +282,10 @@ public class RecetasDemo : BaseNetLogic
         if (((string)editModel.GetVariable("NombreReceta").Value ?? "").Trim().Length == 0)
             throw new InvalidOperationException("Falta el nombre de la receta.");
 
+        // También al importar: "toda la carga" sin M2 no tendría efecto
+        if (editModel.GetVariable("Carga_ModoOperador").Value.Value is bool todaCarga && todaCarga)
+            Poner("Carga_HabilitarM2", true);
+
         double mezcla = Numero("Mezcla_TiempoTotalMin");
         if (mezcla <= 0)
             throw new InvalidOperationException("El tiempo de mezcla debe ser mayor que 0.");
@@ -381,6 +392,12 @@ public class RecetasDemo : BaseNetLogic
     }
 
     private void AlCambiarTiempo(object sender, VariableChangeEventArgs e) => ActualizarTextos();
+
+    private void AlCambiarModoOperador(object sender, VariableChangeEventArgs e)
+    {
+        if (e.NewValue.Value is bool activo && activo)
+            Poner("Carga_HabilitarM2", true);
+    }
 
     private void ActualizarTextos()
     {
