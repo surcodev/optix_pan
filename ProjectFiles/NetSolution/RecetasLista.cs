@@ -206,7 +206,6 @@ public class RecetasLista : BaseNetLogic
     private void Refrescar()
     {
         Owner.Get<DataGrid>("GridRecetas")?.Refresh();
-        Owner.Owner?.Get<DataGrid>("Historial/GridHistorial")?.Refresh();
     }
 
     /// <summary>Muestra un aviso en la barra de mensajes de Recetas (las mismas variables que usa RecetasDemo).</summary>

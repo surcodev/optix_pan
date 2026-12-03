@@ -90,6 +90,10 @@ Children:
 - Name: BalizaRoja
   Type: BaseDataVariableType
   DataType: Boolean
+- Name: ConfirmarRestanteTxt
+  Type: BaseDataVariableType
+  DataType: String
+  Value: ""
 - Name: PedirConfirmacion
   Type: BaseDataVariableType
   DataType: Boolean
@@ -120,6 +124,9 @@ Children:
   DataType: Int32
   Value: 5
 - Name: SimFallaM2
+  Type: BaseDataVariableType
+  DataType: Boolean
+- Name: SimV1Abierta
   Type: BaseDataVariableType
   DataType: Boolean
 - Name: Alm_FallaM1
@@ -194,6 +201,30 @@ Children:
 - Name: EditActivo
   Type: BaseDataVariableType
   DataType: Boolean
+- Name: Campo_Carga_TiempoSeg
+  Type: BaseDataVariableType
+  DataType: String
+- Name: Campo_Mezcla_TiempoTotalMin
+  Type: BaseDataVariableType
+  DataType: String
+- Name: Campo_Chopper_MinEncendido
+  Type: BaseDataVariableType
+  DataType: String
+- Name: Campo_Chopper_MinutosUso
+  Type: BaseDataVariableType
+  DataType: String
+- Name: Campo_NoTam_MinInicio
+  Type: BaseDataVariableType
+  DataType: String
+- Name: Campo_NoTam_MinConfirmacion
+  Type: BaseDataVariableType
+  DataType: String
+- Name: Campo_NoTam_MinFinCronometro
+  Type: BaseDataVariableType
+  DataType: String
+- Name: Campo_Descarga_TiempoMinMin
+  Type: BaseDataVariableType
+  DataType: String
 - Name: MensajeRecetasError
   Type: BaseDataVariableType
   DataType: Boolean

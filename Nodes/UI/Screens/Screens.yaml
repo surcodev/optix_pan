@@ -5949,22 +5949,22 @@ Children:
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 190.0
+        Value: 180.0
       - Name: Height
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 134.0
+        Value: 108.0
       - Name: LeftMargin
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 500.0
+        Value: 510.0
       - Name: TopMargin
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 362.0
+        Value: 388.0
       - Name: FillColor
         Type: BaseDataVariableType
         DataType: Color
@@ -5996,17 +5996,17 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 10.0
+          Value: 8.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 6.0
+          Value: 4.0
         - Name: FontSize
           Type: BaseDataVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 12.0
+          Value: 11.0
         - Name: FontWeight
           Type: BaseDataVariableType
           DataType: FontWeightEnum
@@ -6028,17 +6028,17 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 10.0
+          Value: 8.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 29.0
+          Value: 24.0
         - Name: FontSize
           Type: BaseDataVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 12.0
+          Value: 10.0
         - Name: TextColor
           Type: BaseDataVariableType
           DataType: Color
@@ -6055,44 +6055,44 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 10.0
+          Value: 8.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 55.0
+          Value: 44.0
         - Name: FontSize
           Type: BaseDataVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 12.0
+          Value: 10.0
         - Name: TextColor
           Type: BaseDataVariableType
           DataType: Color
           ModellingRule: Optional
           Value: "#1f2f3d"
-      - Name: L3
+      - Name: L4
         Type: Label
         Children:
         - Name: Text
           Type: BaseDataVariableType
           DataType: LocalizedText
-          Value: {"LocaleId":"en-US","Text":"Velocidad (x)"}
+          Value: {"LocaleId":"en-US","Text":"V1 abierta en reposo"}
         - Name: LeftMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 10.0
+          Value: 8.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 80.0
+          Value: 64.0
         - Name: FontSize
           Type: BaseDataVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 12.0
+          Value: 10.0
         - Name: TextColor
           Type: BaseDataVariableType
           DataType: Color
@@ -6119,22 +6119,22 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 44.0
+          Value: 36.0
         - Name: Height
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 24.0
+          Value: 18.0
         - Name: LeftMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 138.0
+          Value: 136.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 24.0
+          Value: 22.0
       - Name: SwFalla
         Type: Switch
         Children:
@@ -6156,22 +6156,59 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 44.0
+          Value: 36.0
         - Name: Height
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 24.0
+          Value: 18.0
         - Name: LeftMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 138.0
+          Value: 136.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 50.0
+          Value: 42.0
+      - Name: SwV1
+        Type: Switch
+        Children:
+        - Name: Checked
+          Type: BaseDataVariableType
+          DataType: Boolean
+          Children:
+          - Name: DynamicLink
+            Type: DynamicLink
+            DataType: NodePath
+            Value: "/Objects/temp1/Model/Proceso/SimV1Abierta"
+            Children:
+            - Name: Mode
+              Type: BaseVariableType
+              DataType: DynamicLinkMode
+              ModellingRule: Optional
+              Value: 2
+        - Name: Width
+          Type: BaseVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 36.0
+        - Name: Height
+          Type: BaseVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 18.0
+        - Name: LeftMargin
+          Type: BaseVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 136.0
+        - Name: TopMargin
+          Type: BaseVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 62.0
       - Name: SpVel
         Type: SpinBox
         Children:
@@ -6193,22 +6230,27 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 84.0
+          Value: 50.0
         - Name: Height
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 28.0
+          Value: 20.0
         - Name: LeftMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 98.0
+          Value: 8.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 74.0
+          Value: 84.0
+        - Name: FontSize
+          Type: BaseDataVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 10.0
         - Name: MinValue
           Type: BaseDataVariableType
           DataType: Double
@@ -6235,27 +6277,27 @@ Children:
         - Name: Text
           Type: BaseDataVariableType
           DataType: LocalizedText
-          Value: {"LocaleId":"en-US","Text":"×1 tiempo real"}
+          Value: {"LocaleId":"en-US","Text":"×1 real"}
         - Name: Width
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 96.0
+          Value: 62.0
         - Name: Height
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 24.0
+          Value: 20.0
         - Name: LeftMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 10.0
+          Value: 62.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 104.0
+          Value: 84.0
         - Name: BackgroundColor
           Type: BaseDataVariableType
           DataType: Color
@@ -6270,7 +6312,7 @@ Children:
           Type: BaseDataVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 11.0
+          Value: 9.0
         - Name: MouseClickEventHandler1
           Type: EventHandler
           Children:
@@ -6335,22 +6377,22 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 72.0
+          Value: 46.0
         - Name: Height
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 24.0
+          Value: 20.0
         - Name: LeftMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 110.0
+          Value: 128.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 104.0
+          Value: 84.0
         - Name: BackgroundColor
           Type: BaseDataVariableType
           DataType: Color
@@ -6365,7 +6407,7 @@ Children:
           Type: BaseDataVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 11.0
+          Value: 9.0
         - Name: MouseClickEventHandler1
           Type: EventHandler
           Children:
@@ -7567,6 +7609,62 @@ Children:
         DataType: ImageFillModeEnum
         ModellingRule: Optional
         Value: 1
+    - Name: Restante
+      Type: Label
+      Children:
+      - Name: Text
+        Type: BaseDataVariableType
+        DataType: LocalizedText
+        Value: {"LocaleId":"en-US","Text":""}
+        Children:
+        - Name: DynamicLink
+          Type: DynamicLink
+          DataType: NodePath
+          Value: "/Objects/temp1/Model/Proceso/ConfirmarRestanteTxt"
+      - Name: Width
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 294.0
+      - Name: LeftMargin
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 14.0
+      - Name: TopMargin
+        Type: BaseVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 160.0
+      - Name: FontSize
+        Type: BaseDataVariableType
+        DataType: Size
+        ModellingRule: Optional
+        Value: 13.0
+      - Name: FontWeight
+        Type: BaseDataVariableType
+        DataType: FontWeightEnum
+        ModellingRule: Optional
+        Value: 700
+      - Name: TextColor
+        Type: BaseDataVariableType
+        DataType: Color
+        ModellingRule: Optional
+        Value: "#b34700"
+      - Name: TextHorizontalAlignment
+        Type: BaseVariableType
+        DataType: TextHorizontalAlignment
+        ModellingRule: Optional
+        Value: 1
+      - Name: Visible
+        Type: BaseDataVariableType
+        DataType: Boolean
+        Value: false
+        Children:
+        - Name: DynamicLink
+          Type: DynamicLink
+          DataType: NodePath
+          Value: "/Objects/temp1/Model/Proceso/PedirConfirmacion"
     - Name: Confirmar
       Type: Button
       Children:
@@ -9482,7 +9580,7 @@ Children:
       Type: BaseVariableType
       DataType: Size
       ModellingRule: Optional
-      Value: 506.0
+      Value: 660.0
     - Name: LeftMargin
       Type: BaseVariableType
       DataType: Size
@@ -9857,7 +9955,7 @@ Children:
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 300.0
+        Value: 454.0
       - Name: LeftMargin
         Type: BaseVariableType
         DataType: Size
@@ -9901,7 +9999,7 @@ Children:
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 412.0
+        Value: 566.0
       - Name: BackgroundColor
         Type: BaseDataVariableType
         DataType: Color
@@ -9996,7 +10094,7 @@ Children:
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 412.0
+        Value: 566.0
       - Name: BackgroundColor
         Type: BaseDataVariableType
         DataType: Color
@@ -10100,7 +10198,7 @@ Children:
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 458.0
+        Value: 612.0
       - Name: BackgroundColor
         Type: BaseDataVariableType
         DataType: Color
@@ -10254,7 +10352,7 @@ Children:
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 458.0
+        Value: 612.0
       - Name: BackgroundColor
         Type: BaseDataVariableType
         DataType: Color
@@ -10559,7 +10657,7 @@ Children:
       Type: BaseVariableType
       DataType: Size
       ModellingRule: Optional
-      Value: 506.0
+      Value: 660.0
     - Name: LeftMargin
       Type: BaseVariableType
       DataType: Size
@@ -10735,7 +10833,7 @@ Children:
           - Name: DynamicLink
             Type: DynamicLink
             DataType: NodePath
-            Value: "/Objects/temp1/Model/Proceso/EditNueva"
+            Value: "/Objects/temp1/Model/Proceso/EditActivo"
       - Name: LNom
         Type: Label
         Children:
@@ -10950,7 +11048,6 @@ Children:
               DataType: Boolean
               ReferenceType: HasParameter
               ModellingRule: Optional
-              Value: false
             - Name: FalseValue
               Type: BaseDataVariableType
               DataType: Boolean
@@ -10983,12 +11080,12 @@ Children:
         - Name: Text
           Type: BaseDataVariableType
           DataType: LocalizedText
-          Value: {"LocaleId":"en-US","Text":"por"}
+          Value: {"LocaleId":"en-US","Text":"Durante"}
         - Name: LeftMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 196.0
+          Value: 250.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
@@ -11005,22 +11102,47 @@ Children:
           ModellingRule: Optional
           Value: "#1f2f3d"
       - Name: V2
-        Type: SpinBox
+        Type: TextBox
         Children:
-        - Name: Value
+        - Name: Text
           Type: BaseDataVariableType
-          DataType: Double
+          DataType: LocalizedText
           Children:
           - Name: DynamicLink
             Type: DynamicLink
             DataType: NodePath
-            Value: "{SchemaBatidora}/Carga_TiempoSeg"
+            Value: "/Objects/temp1/Model/Proceso/Campo_Carga_TiempoSeg"
             Children:
             - Name: Mode
               Type: BaseVariableType
               DataType: DynamicLinkMode
               ModellingRule: Optional
               Value: 2
+        - Name: Width
+          Type: BaseVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 64.0
+        - Name: Height
+          Type: BaseVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 28.0
+        - Name: LeftMargin
+          Type: BaseVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 330.0
+        - Name: TopMargin
+          Type: BaseVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 66.0
+        - Name: ValueChangeBehaviour
+          Type: BaseDataVariableType
+          DataType: ValueChangeBehaviour
+          ModellingRule: Optional
+          Value: 1
         - Name: Enabled
           Type: BaseDataVariableType
           DataType: Boolean
@@ -11043,64 +11165,24 @@ Children:
               DataType: Boolean
               ReferenceType: HasParameter
               ModellingRule: Optional
-              Value: false
             - Name: FalseValue
               Type: BaseDataVariableType
               DataType: Boolean
               ReferenceType: HasParameter
               ModellingRule: Optional
               Value: true
-        - Name: Width
-          Type: BaseVariableType
-          DataType: Size
-          ModellingRule: Optional
-          Value: 104.0
-        - Name: Height
-          Type: BaseVariableType
-          DataType: Size
-          ModellingRule: Optional
-          Value: 28.0
-        - Name: LeftMargin
-          Type: BaseVariableType
-          DataType: Size
-          ModellingRule: Optional
-          Value: 224.0
-        - Name: TopMargin
-          Type: BaseVariableType
-          DataType: Size
-          ModellingRule: Optional
-          Value: 66.0
-        - Name: MinValue
-          Type: BaseDataVariableType
-          DataType: Double
-          ModellingRule: Optional
-        - Name: MaxValue
-          Type: BaseDataVariableType
-          DataType: Double
-          ModellingRule: Optional
-          Value: 600.0
-        - Name: Increment
-          Type: BaseDataVariableType
-          DataType: Double
-          ModellingRule: Optional
-          Value: 5.0
-        - Name: Format
-          Type: BaseDataVariableType
-          DataType: String
-          ModellingRule: Optional
-          Value: "n0"
       - Name: L2b
         Type: Label
         Children:
         - Name: Text
           Type: BaseDataVariableType
           DataType: LocalizedText
-          Value: {"LocaleId":"en-US","Text":"segundos"}
+          Value: {"LocaleId":"en-US","Text":"seg"}
         - Name: LeftMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 334.0
+          Value: 400.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
@@ -11127,7 +11209,7 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 420.0
+          Value: 432.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
@@ -11174,7 +11256,7 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 520.0
+          Value: 526.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
@@ -11277,16 +11359,16 @@ Children:
           ModellingRule: Optional
           Value: "#1f2f3d"
       - Name: V4
-        Type: SpinBox
+        Type: TextBox
         Children:
-        - Name: Value
+        - Name: Text
           Type: BaseDataVariableType
-          DataType: Double
+          DataType: LocalizedText
           Children:
           - Name: DynamicLink
             Type: DynamicLink
             DataType: NodePath
-            Value: "{SchemaBatidora}/Mezcla_TiempoTotalMin"
+            Value: "/Objects/temp1/Model/Proceso/Campo_Mezcla_TiempoTotalMin"
             Children:
             - Name: Mode
               Type: BaseVariableType
@@ -11297,7 +11379,7 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 104.0
+          Value: 64.0
         - Name: Height
           Type: BaseVariableType
           DataType: Size
@@ -11313,37 +11395,23 @@ Children:
           DataType: Size
           ModellingRule: Optional
           Value: 130.0
-        - Name: MinValue
+        - Name: ValueChangeBehaviour
           Type: BaseDataVariableType
-          DataType: Double
+          DataType: ValueChangeBehaviour
           ModellingRule: Optional
-        - Name: MaxValue
-          Type: BaseDataVariableType
-          DataType: Double
-          ModellingRule: Optional
-          Value: 120.0
-        - Name: Increment
-          Type: BaseDataVariableType
-          DataType: Double
-          ModellingRule: Optional
-          Value: 1.0
-        - Name: Format
-          Type: BaseDataVariableType
-          DataType: String
-          ModellingRule: Optional
-          Value: "n0"
+          Value: 1
       - Name: L4b
         Type: Label
         Children:
         - Name: Text
           Type: BaseDataVariableType
           DataType: LocalizedText
-          Value: {"LocaleId":"en-US","Text":"minutos"}
+          Value: {"LocaleId":"en-US","Text":"min"}
         - Name: LeftMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 248.0
+          Value: 206.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
@@ -11456,16 +11524,16 @@ Children:
           ModellingRule: Optional
           Value: "#1f2f3d"
       - Name: V5
-        Type: SpinBox
+        Type: TextBox
         Children:
-        - Name: Value
+        - Name: Text
           Type: BaseDataVariableType
-          DataType: Double
+          DataType: LocalizedText
           Children:
           - Name: DynamicLink
             Type: DynamicLink
             DataType: NodePath
-            Value: "{SchemaBatidora}/Chopper_MinEncendido"
+            Value: "/Objects/temp1/Model/Proceso/Campo_Chopper_MinEncendido"
             Children:
             - Name: Mode
               Type: BaseVariableType
@@ -11476,7 +11544,7 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 104.0
+          Value: 64.0
         - Name: Height
           Type: BaseVariableType
           DataType: Size
@@ -11492,37 +11560,50 @@ Children:
           DataType: Size
           ModellingRule: Optional
           Value: 194.0
-        - Name: MinValue
+        - Name: ValueChangeBehaviour
           Type: BaseDataVariableType
-          DataType: Double
+          DataType: ValueChangeBehaviour
           ModellingRule: Optional
-        - Name: MaxValue
+          Value: 1
+      - Name: L5b
+        Type: Label
+        Children:
+        - Name: Text
           Type: BaseDataVariableType
-          DataType: Double
+          DataType: LocalizedText
+          Value: {"LocaleId":"en-US","Text":"min"}
+        - Name: LeftMargin
+          Type: BaseVariableType
+          DataType: Size
           ModellingRule: Optional
-          Value: 120.0
-        - Name: Increment
+          Value: 206.0
+        - Name: TopMargin
+          Type: BaseVariableType
+          DataType: Size
+          ModellingRule: Optional
+          Value: 201.0
+        - Name: FontSize
           Type: BaseDataVariableType
-          DataType: Double
+          DataType: Size
           ModellingRule: Optional
-          Value: 1.0
-        - Name: Format
+          Value: 12.0
+        - Name: TextColor
           Type: BaseDataVariableType
-          DataType: String
+          DataType: Color
           ModellingRule: Optional
-          Value: "n1"
+          Value: "#6b7a87"
       - Name: L6
         Type: Label
         Children:
         - Name: Text
           Type: BaseDataVariableType
           DataType: LocalizedText
-          Value: {"LocaleId":"en-US","Text":"y trabajan"}
+          Value: {"LocaleId":"en-US","Text":"Trabajan"}
         - Name: LeftMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 262.0
+          Value: 250.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
@@ -11539,16 +11620,16 @@ Children:
           ModellingRule: Optional
           Value: "#1f2f3d"
       - Name: V6
-        Type: SpinBox
+        Type: TextBox
         Children:
-        - Name: Value
+        - Name: Text
           Type: BaseDataVariableType
-          DataType: Double
+          DataType: LocalizedText
           Children:
           - Name: DynamicLink
             Type: DynamicLink
             DataType: NodePath
-            Value: "{SchemaBatidora}/Chopper_MinutosUso"
+            Value: "/Objects/temp1/Model/Proceso/Campo_Chopper_MinutosUso"
             Children:
             - Name: Mode
               Type: BaseVariableType
@@ -11559,7 +11640,7 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 104.0
+          Value: 64.0
         - Name: Height
           Type: BaseVariableType
           DataType: Size
@@ -11569,43 +11650,29 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 332.0
+          Value: 330.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
           Value: 194.0
-        - Name: MinValue
+        - Name: ValueChangeBehaviour
           Type: BaseDataVariableType
-          DataType: Double
+          DataType: ValueChangeBehaviour
           ModellingRule: Optional
-        - Name: MaxValue
-          Type: BaseDataVariableType
-          DataType: Double
-          ModellingRule: Optional
-          Value: 120.0
-        - Name: Increment
-          Type: BaseDataVariableType
-          DataType: Double
-          ModellingRule: Optional
-          Value: 1.0
-        - Name: Format
-          Type: BaseDataVariableType
-          DataType: String
-          ModellingRule: Optional
-          Value: "n1"
+          Value: 1
       - Name: L6b
         Type: Label
         Children:
         - Name: Text
           Type: BaseDataVariableType
           DataType: LocalizedText
-          Value: {"LocaleId":"en-US","Text":"minutos (0 = no se usan)"}
+          Value: {"LocaleId":"en-US","Text":"min (0 = no se usan)"}
         - Name: LeftMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 444.0
+          Value: 400.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
@@ -12623,16 +12690,16 @@ Children:
             ModellingRule: Optional
             Value: "#1f2f3d"
         - Name: Va
-          Type: SpinBox
+          Type: TextBox
           Children:
-          - Name: Value
+          - Name: Text
             Type: BaseDataVariableType
-            DataType: Double
+            DataType: LocalizedText
             Children:
             - Name: DynamicLink
               Type: DynamicLink
               DataType: NodePath
-              Value: "{SchemaBatidora}/NoTam_MinInicio"
+              Value: "/Objects/temp1/Model/Proceso/Campo_NoTam_MinInicio"
               Children:
               - Name: Mode
                 Type: BaseVariableType
@@ -12643,7 +12710,7 @@ Children:
             Type: BaseVariableType
             DataType: Size
             ModellingRule: Optional
-            Value: 104.0
+            Value: 64.0
           - Name: Height
             Type: BaseVariableType
             DataType: Size
@@ -12653,30 +12720,17 @@ Children:
             Type: BaseVariableType
             DataType: Size
             ModellingRule: Optional
+            Value: 0.0
           - Name: TopMargin
             Type: BaseVariableType
             DataType: Size
             ModellingRule: Optional
             Value: 18.0
-          - Name: MinValue
+          - Name: ValueChangeBehaviour
             Type: BaseDataVariableType
-            DataType: Double
+            DataType: ValueChangeBehaviour
             ModellingRule: Optional
-          - Name: MaxValue
-            Type: BaseDataVariableType
-            DataType: Double
-            ModellingRule: Optional
-            Value: 120.0
-          - Name: Increment
-            Type: BaseDataVariableType
-            DataType: Double
-            ModellingRule: Optional
-            Value: 1.0
-          - Name: Format
-            Type: BaseDataVariableType
-            DataType: String
-            ModellingRule: Optional
-            Value: "n2"
+            Value: 1
         - Name: Ma
           Type: Label
           Children:
@@ -12697,7 +12751,7 @@ Children:
             Type: BaseVariableType
             DataType: Size
             ModellingRule: Optional
-            Value: 112.0
+            Value: 72.0
           - Name: TopMargin
             Type: BaseVariableType
             DataType: Size
@@ -12750,16 +12804,16 @@ Children:
             ModellingRule: Optional
             Value: "#1f2f3d"
         - Name: Vb
-          Type: SpinBox
+          Type: TextBox
           Children:
-          - Name: Value
+          - Name: Text
             Type: BaseDataVariableType
-            DataType: Double
+            DataType: LocalizedText
             Children:
             - Name: DynamicLink
               Type: DynamicLink
               DataType: NodePath
-              Value: "{SchemaBatidora}/NoTam_MinConfirmacion"
+              Value: "/Objects/temp1/Model/Proceso/Campo_NoTam_MinConfirmacion"
               Children:
               - Name: Mode
                 Type: BaseVariableType
@@ -12770,7 +12824,7 @@ Children:
             Type: BaseVariableType
             DataType: Size
             ModellingRule: Optional
-            Value: 104.0
+            Value: 64.0
           - Name: Height
             Type: BaseVariableType
             DataType: Size
@@ -12786,25 +12840,11 @@ Children:
             DataType: Size
             ModellingRule: Optional
             Value: 18.0
-          - Name: MinValue
+          - Name: ValueChangeBehaviour
             Type: BaseDataVariableType
-            DataType: Double
+            DataType: ValueChangeBehaviour
             ModellingRule: Optional
-          - Name: MaxValue
-            Type: BaseDataVariableType
-            DataType: Double
-            ModellingRule: Optional
-            Value: 120.0
-          - Name: Increment
-            Type: BaseDataVariableType
-            DataType: Double
-            ModellingRule: Optional
-            Value: 1.0
-          - Name: Format
-            Type: BaseDataVariableType
-            DataType: String
-            ModellingRule: Optional
-            Value: "n2"
+            Value: 1
         - Name: Mb
           Type: Label
           Children:
@@ -12825,7 +12865,7 @@ Children:
             Type: BaseVariableType
             DataType: Size
             ModellingRule: Optional
-            Value: 300.0
+            Value: 260.0
           - Name: TopMargin
             Type: BaseVariableType
             DataType: Size
@@ -12878,16 +12918,16 @@ Children:
             ModellingRule: Optional
             Value: "#1f2f3d"
         - Name: Vc
-          Type: SpinBox
+          Type: TextBox
           Children:
-          - Name: Value
+          - Name: Text
             Type: BaseDataVariableType
-            DataType: Double
+            DataType: LocalizedText
             Children:
             - Name: DynamicLink
               Type: DynamicLink
               DataType: NodePath
-              Value: "{SchemaBatidora}/NoTam_MinFinCronometro"
+              Value: "/Objects/temp1/Model/Proceso/Campo_NoTam_MinFinCronometro"
               Children:
               - Name: Mode
                 Type: BaseVariableType
@@ -12898,7 +12938,7 @@ Children:
             Type: BaseVariableType
             DataType: Size
             ModellingRule: Optional
-            Value: 104.0
+            Value: 64.0
           - Name: Height
             Type: BaseVariableType
             DataType: Size
@@ -12914,25 +12954,11 @@ Children:
             DataType: Size
             ModellingRule: Optional
             Value: 18.0
-          - Name: MinValue
+          - Name: ValueChangeBehaviour
             Type: BaseDataVariableType
-            DataType: Double
+            DataType: ValueChangeBehaviour
             ModellingRule: Optional
-          - Name: MaxValue
-            Type: BaseDataVariableType
-            DataType: Double
-            ModellingRule: Optional
-            Value: 120.0
-          - Name: Increment
-            Type: BaseDataVariableType
-            DataType: Double
-            ModellingRule: Optional
-            Value: 1.0
-          - Name: Format
-            Type: BaseDataVariableType
-            DataType: String
-            ModellingRule: Optional
-            Value: "n2"
+            Value: 1
         - Name: Mc
           Type: Label
           Children:
@@ -12953,7 +12979,7 @@ Children:
             Type: BaseVariableType
             DataType: Size
             ModellingRule: Optional
-            Value: 488.0
+            Value: 448.0
           - Name: TopMargin
             Type: BaseVariableType
             DataType: Size
@@ -13094,16 +13120,16 @@ Children:
           ModellingRule: Optional
           Value: "#1f2f3d"
       - Name: V7
-        Type: SpinBox
+        Type: TextBox
         Children:
-        - Name: Value
+        - Name: Text
           Type: BaseDataVariableType
-          DataType: Double
+          DataType: LocalizedText
           Children:
           - Name: DynamicLink
             Type: DynamicLink
             DataType: NodePath
-            Value: "{SchemaBatidora}/Descarga_TiempoMinMin"
+            Value: "/Objects/temp1/Model/Proceso/Campo_Descarga_TiempoMinMin"
             Children:
             - Name: Mode
               Type: BaseVariableType
@@ -13114,7 +13140,7 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 104.0
+          Value: 64.0
         - Name: Height
           Type: BaseVariableType
           DataType: Size
@@ -13130,37 +13156,23 @@ Children:
           DataType: Size
           ModellingRule: Optional
           Value: 380.0
-        - Name: MinValue
+        - Name: ValueChangeBehaviour
           Type: BaseDataVariableType
-          DataType: Double
+          DataType: ValueChangeBehaviour
           ModellingRule: Optional
-        - Name: MaxValue
-          Type: BaseDataVariableType
-          DataType: Double
-          ModellingRule: Optional
-          Value: 60.0
-        - Name: Increment
-          Type: BaseDataVariableType
-          DataType: Double
-          ModellingRule: Optional
-          Value: 1.0
-        - Name: Format
-          Type: BaseDataVariableType
-          DataType: String
-          ModellingRule: Optional
-          Value: "n1"
+          Value: 1
       - Name: L7b
         Type: Label
         Children:
         - Name: Text
           Type: BaseDataVariableType
           DataType: LocalizedText
-          Value: {"LocaleId":"en-US","Text":"minutos"}
+          Value: {"LocaleId":"en-US","Text":"min"}
         - Name: LeftMargin
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: 248.0
+          Value: 206.0
         - Name: TopMargin
           Type: BaseVariableType
           DataType: Size
@@ -13171,33 +13183,6 @@ Children:
           DataType: Size
           ModellingRule: Optional
           Value: 12.0
-        - Name: TextColor
-          Type: BaseDataVariableType
-          DataType: Color
-          ModellingRule: Optional
-          Value: "#6b7a87"
-      - Name: Enter
-        Type: Label
-        Children:
-        - Name: Text
-          Type: BaseDataVariableType
-          DataType: LocalizedText
-          Value: {"LocaleId":"en-US","Text":"Si escribe un número, pulse Enter."}
-        - Name: LeftMargin
-          Type: BaseVariableType
-          DataType: Size
-          ModellingRule: Optional
-          Value: 372.0
-        - Name: TopMargin
-          Type: BaseVariableType
-          DataType: Size
-          ModellingRule: Optional
-          Value: 388.0
-        - Name: FontSize
-          Type: BaseDataVariableType
-          DataType: Size
-          ModellingRule: Optional
-          Value: 11.0
         - Name: TextColor
           Type: BaseDataVariableType
           DataType: Color
@@ -13233,7 +13218,7 @@ Children:
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 470.0
+        Value: 624.0
       - Name: FontSize
         Type: BaseDataVariableType
         DataType: Size
@@ -13293,7 +13278,7 @@ Children:
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 458.0
+        Value: 612.0
       - Name: BackgroundColor
         Type: BaseDataVariableType
         DataType: Color
@@ -13447,7 +13432,7 @@ Children:
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 458.0
+        Value: 612.0
       - Name: BackgroundColor
         Type: BaseDataVariableType
         DataType: Color
@@ -13547,7 +13532,7 @@ Children:
       Type: BaseVariableType
       DataType: Size
       ModellingRule: Optional
-      Value: 526.0
+      Value: 680.0
     - Name: FillColor
       Type: BaseDataVariableType
       DataType: Color
@@ -13658,258 +13643,6 @@ Children:
             ReferenceType: HasParameter
             ModellingRule: Optional
             Value: "#0a7a45"
-  - Name: Historial
-    Type: Rectangle
-    Children:
-    - Name: Width
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 1038.0
-    - Name: Height
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 154.0
-    - Name: LeftMargin
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 16.0
-    - Name: TopMargin
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 566.0
-    - Name: FillColor
-      Type: BaseDataVariableType
-      DataType: Color
-      ModellingRule: Optional
-      Value: "#ffffff"
-    - Name: BorderColor
-      Type: BaseDataVariableType
-      DataType: Color
-      ModellingRule: Optional
-      Value: "#9fcfe8"
-    - Name: BorderThickness
-      Type: BaseDataVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 1.0
-    - Name: CornerRadius
-      Type: BaseDataVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 4.0
-    - Name: Titulo
-      Type: Label
-      Children:
-      - Name: Text
-        Type: BaseDataVariableType
-        DataType: LocalizedText
-        Value: {"LocaleId":"en-US","Text":"Historial"}
-      - Name: LeftMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 14.0
-      - Name: TopMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 10.0
-      - Name: FontSize
-        Type: BaseDataVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 14.0
-      - Name: FontWeight
-        Type: BaseDataVariableType
-        DataType: FontWeightEnum
-        ModellingRule: Optional
-        Value: 700
-      - Name: TextColor
-        Type: BaseDataVariableType
-        DataType: Color
-        ModellingRule: Optional
-        Value: "#003478"
-    - Name: GridHistorial
-      Type: DataGrid
-      Children:
-      - Name: Model
-        Type: NodePointer
-        DataType: NodeId
-        Value: "/Objects/temp1/DataStores/DB_SQLSERVER"
-        Children:
-        - Name: ItemKind
-          Type: PropertyType
-          DataType: NodeId
-        - Name: Kind
-          Type: PropertyType
-          DataType: NodeId
-      - Name: Query
-        Type: BaseDataVariableType
-        DataType: String
-        Value: "SELECT Timestamp, Receta, Accion FROM \"HistorialRecetas\" ORDER BY Timestamp DESC LIMIT 100"
-      - Name: Columns
-        Type: BaseObjectType
-        Children:
-        - Name: Fecha
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Fecha y hora"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: 220.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/Timestamp"
-          - Name: DataItemTemplate
-            Type: DataGridLabelItemTemplate
-            Children:
-            - Name: Text
-              Type: BaseDataVariableType
-              DataType: LocalizedText
-              Children:
-              - Name: DynamicLink
-                Type: DynamicLink
-                DataType: NodePath
-                Value: "{Item}/Timestamp"
-        - Name: Receta
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Receta"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: -1.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/Receta"
-          - Name: DataItemTemplate
-            Type: DataGridLabelItemTemplate
-            Children:
-            - Name: Text
-              Type: BaseDataVariableType
-              DataType: LocalizedText
-              Children:
-              - Name: DynamicLink
-                Type: DynamicLink
-                DataType: NodePath
-                Value: "{Item}/Receta"
-        - Name: Accion
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Acción"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: 220.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/Accion"
-          - Name: DataItemTemplate
-            Type: DataGridLabelItemTemplate
-            Children:
-            - Name: Text
-              Type: BaseDataVariableType
-              DataType: LocalizedText
-              Children:
-              - Name: DynamicLink
-                Type: DynamicLink
-                DataType: NodePath
-                Value: "{Item}/Accion"
-      - Name: SelectedItem
-        Type: NodePointer
-        DataType: NodeId
-        Children:
-        - Name: Kind
-          Type: PropertyType
-          DataType: NodeId
-      - Name: UISelectedItem
-        Type: BaseDataVariableType
-        DataType: NodeId
-        AccessLevel: Read
-      - Name: SortColumn
-        Type: BaseDataVariableType
-        DataType: NodeId
-      - Name: SortOrder
-        Type: BaseDataVariableType
-        DataType: SortOrderEnum
-        Value: 1
-      - Class: Reference
-        Target: ns=3;i=504
-        Direction: Forward
-      - Name: Width
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 1018.0
-      - Name: Height
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 112.0
-      - Name: LeftMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 10.0
-      - Name: TopMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 34.0
-      - Name: Item
-        Type: Alias
-        DataType: NodeId
-        Children:
-        - Name: Kind
-          Type: PropertyType
-          DataType: NodeId
 - Name: Tendencias
   Id: g=c1f44dd2e4144b447f2b8d879295358b
   Supertype: Screen
@@ -29668,898 +29401,6 @@ Children:
       DataType: ImageFillModeEnum
       ModellingRule: Optional
       Value: 1
-  - Name: Actuales
-    Type: Rectangle
-    Children:
-    - Name: Width
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 1038.0
-    - Name: Height
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 342.0
-    - Name: LeftMargin
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 16.0
-    - Name: TopMargin
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 14.0
-    - Name: FillColor
-      Type: BaseDataVariableType
-      DataType: Color
-      ModellingRule: Optional
-      Value: "#ffffff"
-    - Name: BorderColor
-      Type: BaseDataVariableType
-      DataType: Color
-      ModellingRule: Optional
-      Value: "#9fcfe8"
-    - Name: BorderThickness
-      Type: BaseDataVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 1.0
-    - Name: CornerRadius
-      Type: BaseDataVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 4.0
-    - Name: Titulo
-      Type: Label
-      Children:
-      - Name: Text
-        Type: BaseDataVariableType
-        DataType: LocalizedText
-        Value: {"LocaleId":"en-US","Text":"Alarmas actuales"}
-      - Name: LeftMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 14.0
-      - Name: TopMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 10.0
-      - Name: FontSize
-        Type: BaseDataVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 14.0
-      - Name: FontWeight
-        Type: BaseDataVariableType
-        DataType: FontWeightEnum
-        ModellingRule: Optional
-        Value: 700
-      - Name: TextColor
-        Type: BaseDataVariableType
-        DataType: Color
-        ModellingRule: Optional
-        Value: "#003478"
-    - Name: AlarmsDataGrid
-      Type: DataGrid
-      Children:
-      - Name: Model
-        Type: NodePointer
-        DataType: NodeId
-        Children:
-        - Name: ItemKind
-          Type: PropertyType
-          DataType: NodeId
-          Value: "/Types/EventTypes/BaseEventType/ConditionType/AcknowledgeableConditionType/AlarmConditionType"
-        - Name: Kind
-          Type: PropertyType
-          DataType: NodeId
-        - Name: DynamicLink
-          Type: DynamicLink
-          DataType: NodePath
-          Value: "/Objects/RetainedAlarms/LocalizedAlarms@Pointer"
-      - Name: Query
-        Type: BaseDataVariableType
-        DataType: String
-      - Name: Columns
-        Type: BaseObjectType
-        Children:
-        - Name: Hora
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Fecha y hora"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: 168.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/Time"
-          - Name: DataItemTemplate
-            Type: DataGridLabelItemTemplate
-            Children:
-            - Name: Text
-              Type: BaseDataVariableType
-              DataType: LocalizedText
-              Children:
-              - Name: ExpressionEvaluator1
-                Type: ExpressionEvaluator
-                Children:
-                - Name: Expression
-                  Type: BaseDataVariableType
-                  DataType: String
-                  ReferenceType: HasParameter
-                  ModellingRule: Optional
-                  Value: "{0} + {1}"
-                - Name: ns=2;Source0
-                  Type: BaseDataVariableType
-                  DataType: BaseDataType
-                  ReferenceType: HasSource
-                  Children:
-                  - Name: DynamicLink
-                    Type: DynamicLink
-                    DataType: NodePath
-                    Value: "{Item}/LocalTime"
-                - Name: ns=2;Source1
-                  Type: BaseDataVariableType
-                  DataType: BaseDataType
-                  ReferenceType: HasSource
-                  Children:
-                  - Name: DynamicLink
-                    Type: DynamicLink
-                    DataType: NodePath
-                    Value: "{Item}/Time"
-        - Name: Mensaje
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Mensaje"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: -1.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/Message"
-          - Name: DataItemTemplate
-            Type: DataGridLabelItemTemplate
-            Children:
-            - Name: Text
-              Type: BaseDataVariableType
-              DataType: LocalizedText
-              Children:
-              - Name: DynamicLink
-                Type: DynamicLink
-                DataType: NodePath
-                Value: "{Item}/Message"
-        - Name: Activa
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Activa"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: 62.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-            Value: 1
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-            Value: 2
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/ActiveState/Id"
-          - Name: DataItemTemplate
-            Type: DataGridImageItemTemplate
-            Children:
-            - Name: Path
-              Type: BaseDataVariableType
-              DataType: ResourceUri
-              Children:
-              - Name: KeyValueConverter1
-                Type: ValueMapConverter
-                Children:
-                - Name: Source
-                  Type: BaseDataVariableType
-                  DataType: BaseDataType
-                  ReferenceType: HasSource
-                  Children:
-                  - Name: DynamicLink
-                    Type: DynamicLink
-                    DataType: NodePath
-                    Value: "{Item}/ActiveState/Id"
-                - Name: ns=2;Pairs
-                  Type: BaseObjectType
-                  Children:
-                  - Name: Pair
-                    Type: ValueMapPair
-                    Children:
-                    - Name: Key
-                      Type: BaseDataVariableType
-                      DataType: Boolean
-                      Value: true
-                    - Name: Value
-                      Type: BaseDataVariableType
-                      DataType: ResourceUri
-                      Value: "ns=7;%PROJECTDIR%/HMI/act_si.svg"
-                  - Name: Pair1
-                    Type: ValueMapPair
-                    Children:
-                    - Name: Key
-                      Type: BaseDataVariableType
-                      DataType: Boolean
-                    - Name: Value
-                      Type: BaseDataVariableType
-                      DataType: ResourceUri
-                      Value: "ns=7;%PROJECTDIR%/HMI/act_no.svg"
-            - Name: Width
-              Type: BaseDataVariableType
-              DataType: Size
-              Value: 18.0
-            - Name: Height
-              Type: BaseDataVariableType
-              DataType: Size
-              Value: 18.0
-        - Name: Rec
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Reconocida"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: 88.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-            Value: 1
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-            Value: 2
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/AckedState/Id"
-          - Name: DataItemTemplate
-            Type: DataGridImageItemTemplate
-            Children:
-            - Name: Path
-              Type: BaseDataVariableType
-              DataType: ResourceUri
-              Children:
-              - Name: KeyValueConverter1
-                Type: ValueMapConverter
-                Children:
-                - Name: Source
-                  Type: BaseDataVariableType
-                  DataType: BaseDataType
-                  ReferenceType: HasSource
-                  Children:
-                  - Name: DynamicLink
-                    Type: DynamicLink
-                    DataType: NodePath
-                    Value: "{Item}/AckedState/Id"
-                - Name: ns=2;Pairs
-                  Type: BaseObjectType
-                  Children:
-                  - Name: Pair
-                    Type: ValueMapPair
-                    Children:
-                    - Name: Key
-                      Type: BaseDataVariableType
-                      DataType: Boolean
-                      Value: true
-                    - Name: Value
-                      Type: BaseDataVariableType
-                      DataType: ResourceUri
-                      Value: "ns=7;%PROJECTDIR%/HMI/chk_si.svg"
-                  - Name: Pair1
-                    Type: ValueMapPair
-                    Children:
-                    - Name: Key
-                      Type: BaseDataVariableType
-                      DataType: Boolean
-                    - Name: Value
-                      Type: BaseDataVariableType
-                      DataType: ResourceUri
-                      Value: "ns=7;%PROJECTDIR%/HMI/chk_no.svg"
-            - Name: Width
-              Type: BaseDataVariableType
-              DataType: Size
-              Value: 18.0
-            - Name: Height
-              Type: BaseDataVariableType
-              DataType: Size
-              Value: 18.0
-        - Name: Conf
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Confirmada"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: 88.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-            Value: 1
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-            Value: 2
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/ConfirmedState/Id"
-          - Name: DataItemTemplate
-            Type: DataGridImageItemTemplate
-            Children:
-            - Name: Path
-              Type: BaseDataVariableType
-              DataType: ResourceUri
-              Children:
-              - Name: KeyValueConverter1
-                Type: ValueMapConverter
-                Children:
-                - Name: Source
-                  Type: BaseDataVariableType
-                  DataType: BaseDataType
-                  ReferenceType: HasSource
-                  Children:
-                  - Name: DynamicLink
-                    Type: DynamicLink
-                    DataType: NodePath
-                    Value: "{Item}/ConfirmedState/Id"
-                - Name: ns=2;Pairs
-                  Type: BaseObjectType
-                  Children:
-                  - Name: Pair
-                    Type: ValueMapPair
-                    Children:
-                    - Name: Key
-                      Type: BaseDataVariableType
-                      DataType: Boolean
-                      Value: true
-                    - Name: Value
-                      Type: BaseDataVariableType
-                      DataType: ResourceUri
-                      Value: "ns=7;%PROJECTDIR%/HMI/chk_si.svg"
-                  - Name: Pair1
-                    Type: ValueMapPair
-                    Children:
-                    - Name: Key
-                      Type: BaseDataVariableType
-                      DataType: Boolean
-                    - Name: Value
-                      Type: BaseDataVariableType
-                      DataType: ResourceUri
-                      Value: "ns=7;%PROJECTDIR%/HMI/chk_no.svg"
-            - Name: Width
-              Type: BaseDataVariableType
-              DataType: Size
-              Value: 18.0
-            - Name: Height
-              Type: BaseDataVariableType
-              DataType: Size
-              Value: 18.0
-      - Name: SelectedItem
-        Type: NodePointer
-        DataType: NodeId
-        Children:
-        - Name: Kind
-          Type: PropertyType
-          DataType: NodeId
-      - Name: UISelectedItem
-        Type: BaseDataVariableType
-        DataType: NodeId
-        AccessLevel: Read
-      - Name: SortColumn
-        Type: BaseDataVariableType
-        DataType: NodeId
-      - Name: SortOrder
-        Type: BaseDataVariableType
-        DataType: SortOrderEnum
-        Value: 1
-      - Class: Reference
-        Target: ns=3;i=504
-        Direction: Forward
-      - Name: Width
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 1018.0
-      - Name: Height
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 250.0
-      - Name: LeftMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 10.0
-      - Name: TopMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 38.0
-      - Name: Item
-        Type: Alias
-        DataType: NodeId
-        Children:
-        - Name: Kind
-          Type: PropertyType
-          DataType: NodeId
-    - Name: Ack
-      Type: Button
-      Children:
-      - Name: Text
-        Type: BaseDataVariableType
-        DataType: LocalizedText
-        Value: {"LocaleId":"en-US","Text":"Reconocer"}
-      - Name: Width
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 150.0
-      - Name: Height
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 34.0
-      - Name: LeftMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 10.0
-      - Name: TopMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 296.0
-      - Name: BackgroundColor
-        Type: BaseDataVariableType
-        DataType: Color
-        ModellingRule: Optional
-        Value: "#e3ebf2"
-      - Name: TextColor
-        Type: BaseDataVariableType
-        DataType: Color
-        ModellingRule: Optional
-        Value: "#1f2f3d"
-      - Name: FontSize
-        Type: BaseDataVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 13.0
-      - Name: MouseClickEventHandler1
-        Type: EventHandler
-        Children:
-        - Name: ListenEventType
-          Type: PropertyType
-          DataType: NodeId
-          Value: "/Types/EventTypes/BaseEventType/MouseEvent/MouseClickEvent"
-        - Name: MethodsToCall
-          Type: BaseObjectType
-          Children:
-          - Name: MethodContainer1
-            Type: BaseObjectType
-            Children:
-            - Name: ns=2;ObjectPointer
-              Type: NodePointer
-              DataType: NodeId
-              Children:
-              - Name: Kind
-                Type: PropertyType
-                DataType: NodeId
-                Value: "/Types/ObjectTypes/BaseObjectType"
-              - Name: DynamicLink
-                Type: DynamicLink
-                DataType: NodePath
-                Value: "../../../../../AlarmsDataGrid/SelectedItem@NodeId"
-                Children:
-                - Name: Mode
-                  Type: BaseVariableType
-                  DataType: DynamicLinkMode
-                  ModellingRule: Optional
-                  Value: 2
-            - Name: ns=2;Method
-              Type: BaseDataVariableType
-              DataType: String
-              Value: "Acknowledge"
-            - Name: InputArguments
-              Type: BaseObjectType
-              Children:
-              - Name: EventId
-                Type: BaseDataVariableType
-                DataType: ByteString
-              - Name: Comment
-                Type: BaseDataVariableType
-                DataType: LocalizedText
-        - Name: EventArguments
-          Type: MouseClickEvent
-          Children:
-          - Name: EventId
-            Type: PropertyType
-            DataType: ByteString
-          - Name: EventType
-            Type: PropertyType
-            DataType: NodeId
-          - Name: SourceNode
-            Type: PropertyType
-            DataType: NodeId
-          - Name: SourceName
-            Type: PropertyType
-            DataType: String
-          - Name: Time
-            Type: PropertyType
-            DataType: UtcTime
-          - Name: ReceiveTime
-            Type: PropertyType
-            DataType: UtcTime
-          - Name: Message
-            Type: PropertyType
-            DataType: LocalizedText
-          - Name: Severity
-            Type: PropertyType
-            DataType: UInt16
-    - Name: AckAll
-      Type: Button
-      Children:
-      - Name: Text
-        Type: BaseDataVariableType
-        DataType: LocalizedText
-        Value: {"LocaleId":"en-US","Text":"Reconocer todas"}
-      - Name: Width
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 150.0
-      - Name: Height
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 34.0
-      - Name: LeftMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 168.0
-      - Name: TopMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 296.0
-      - Name: BackgroundColor
-        Type: BaseDataVariableType
-        DataType: Color
-        ModellingRule: Optional
-        Value: "#003478"
-      - Name: TextColor
-        Type: BaseDataVariableType
-        DataType: Color
-        ModellingRule: Optional
-        Value: "#ffffff"
-      - Name: FontSize
-        Type: BaseDataVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 13.0
-      - Name: MouseClickEventHandler1
-        Type: EventHandler
-        Children:
-        - Name: ListenEventType
-          Type: PropertyType
-          DataType: NodeId
-          Value: "/Types/EventTypes/BaseEventType/MouseEvent/MouseClickEvent"
-        - Name: MethodsToCall
-          Type: BaseObjectType
-          Children:
-          - Name: MethodContainer1
-            Type: BaseObjectType
-            Children:
-            - Name: ns=2;ObjectPointer
-              Type: NodePointer
-              DataType: NodeId
-              Value: "/Objects/Commands/AlarmCommands"
-              Children:
-              - Name: Kind
-                Type: PropertyType
-                DataType: NodeId
-                Value: "/Types/ObjectTypes/BaseObjectType"
-            - Name: ns=2;Method
-              Type: BaseDataVariableType
-              DataType: String
-              Value: "AcknowledgeAll"
-        - Name: EventArguments
-          Type: MouseClickEvent
-          Children:
-          - Name: EventId
-            Type: PropertyType
-            DataType: ByteString
-          - Name: EventType
-            Type: PropertyType
-            DataType: NodeId
-          - Name: SourceNode
-            Type: PropertyType
-            DataType: NodeId
-          - Name: SourceName
-            Type: PropertyType
-            DataType: String
-          - Name: Time
-            Type: PropertyType
-            DataType: UtcTime
-          - Name: ReceiveTime
-            Type: PropertyType
-            DataType: UtcTime
-          - Name: Message
-            Type: PropertyType
-            DataType: LocalizedText
-          - Name: Severity
-            Type: PropertyType
-            DataType: UInt16
-    - Name: Conf
-      Type: Button
-      Children:
-      - Name: Text
-        Type: BaseDataVariableType
-        DataType: LocalizedText
-        Value: {"LocaleId":"en-US","Text":"Confirmar"}
-      - Name: Width
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 150.0
-      - Name: Height
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 34.0
-      - Name: LeftMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 326.0
-      - Name: TopMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 296.0
-      - Name: BackgroundColor
-        Type: BaseDataVariableType
-        DataType: Color
-        ModellingRule: Optional
-        Value: "#e3ebf2"
-      - Name: TextColor
-        Type: BaseDataVariableType
-        DataType: Color
-        ModellingRule: Optional
-        Value: "#1f2f3d"
-      - Name: FontSize
-        Type: BaseDataVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 13.0
-      - Name: MouseClickEventHandler1
-        Type: EventHandler
-        Children:
-        - Name: ListenEventType
-          Type: PropertyType
-          DataType: NodeId
-          Value: "/Types/EventTypes/BaseEventType/MouseEvent/MouseClickEvent"
-        - Name: MethodsToCall
-          Type: BaseObjectType
-          Children:
-          - Name: MethodContainer1
-            Type: BaseObjectType
-            Children:
-            - Name: ns=2;ObjectPointer
-              Type: NodePointer
-              DataType: NodeId
-              Children:
-              - Name: Kind
-                Type: PropertyType
-                DataType: NodeId
-                Value: "/Types/ObjectTypes/BaseObjectType"
-              - Name: DynamicLink
-                Type: DynamicLink
-                DataType: NodePath
-                Value: "../../../../../AlarmsDataGrid/SelectedItem@NodeId"
-                Children:
-                - Name: Mode
-                  Type: BaseVariableType
-                  DataType: DynamicLinkMode
-                  ModellingRule: Optional
-                  Value: 2
-            - Name: ns=2;Method
-              Type: BaseDataVariableType
-              DataType: String
-              Value: "Confirm"
-            - Name: InputArguments
-              Type: BaseObjectType
-              Children:
-              - Name: EventId
-                Type: BaseDataVariableType
-                DataType: ByteString
-              - Name: Comment
-                Type: BaseDataVariableType
-                DataType: LocalizedText
-        - Name: EventArguments
-          Type: MouseClickEvent
-          Children:
-          - Name: EventId
-            Type: PropertyType
-            DataType: ByteString
-          - Name: EventType
-            Type: PropertyType
-            DataType: NodeId
-          - Name: SourceNode
-            Type: PropertyType
-            DataType: NodeId
-          - Name: SourceName
-            Type: PropertyType
-            DataType: String
-          - Name: Time
-            Type: PropertyType
-            DataType: UtcTime
-          - Name: ReceiveTime
-            Type: PropertyType
-            DataType: UtcTime
-          - Name: Message
-            Type: PropertyType
-            DataType: LocalizedText
-          - Name: Severity
-            Type: PropertyType
-            DataType: UInt16
-    - Name: ConfAll
-      Type: Button
-      Children:
-      - Name: Text
-        Type: BaseDataVariableType
-        DataType: LocalizedText
-        Value: {"LocaleId":"en-US","Text":"Confirmar todas"}
-      - Name: Width
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 150.0
-      - Name: Height
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 34.0
-      - Name: LeftMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 484.0
-      - Name: TopMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 296.0
-      - Name: BackgroundColor
-        Type: BaseDataVariableType
-        DataType: Color
-        ModellingRule: Optional
-        Value: "#003478"
-      - Name: TextColor
-        Type: BaseDataVariableType
-        DataType: Color
-        ModellingRule: Optional
-        Value: "#ffffff"
-      - Name: FontSize
-        Type: BaseDataVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 13.0
-      - Name: MouseClickEventHandler1
-        Type: EventHandler
-        Children:
-        - Name: ListenEventType
-          Type: PropertyType
-          DataType: NodeId
-          Value: "/Types/EventTypes/BaseEventType/MouseEvent/MouseClickEvent"
-        - Name: MethodsToCall
-          Type: BaseObjectType
-          Children:
-          - Name: MethodContainer1
-            Type: BaseObjectType
-            Children:
-            - Name: ns=2;ObjectPointer
-              Type: NodePointer
-              DataType: NodeId
-              Value: "/Objects/Commands/AlarmCommands"
-              Children:
-              - Name: Kind
-                Type: PropertyType
-                DataType: NodeId
-                Value: "/Types/ObjectTypes/BaseObjectType"
-            - Name: ns=2;Method
-              Type: BaseDataVariableType
-              DataType: String
-              Value: "ConfirmAll"
-        - Name: EventArguments
-          Type: MouseClickEvent
-          Children:
-          - Name: EventId
-            Type: PropertyType
-            DataType: ByteString
-          - Name: EventType
-            Type: PropertyType
-            DataType: NodeId
-          - Name: SourceNode
-            Type: PropertyType
-            DataType: NodeId
-          - Name: SourceName
-            Type: PropertyType
-            DataType: String
-          - Name: Time
-            Type: PropertyType
-            DataType: UtcTime
-          - Name: ReceiveTime
-            Type: PropertyType
-            DataType: UtcTime
-          - Name: Message
-            Type: PropertyType
-            DataType: LocalizedText
-          - Name: Severity
-            Type: PropertyType
-            DataType: UInt16
   - Name: Historico
     Type: Rectangle
     Children:
@@ -30572,7 +29413,7 @@ Children:
       Type: BaseVariableType
       DataType: Size
       ModellingRule: Optional
-      Value: 354.0
+      Value: 706.0
     - Name: LeftMargin
       Type: BaseVariableType
       DataType: Size
@@ -30582,7 +29423,7 @@ Children:
       Type: BaseVariableType
       DataType: Size
       ModellingRule: Optional
-      Value: 366.0
+      Value: 14.0
     - Name: FillColor
       Type: BaseDataVariableType
       DataType: Color
@@ -30652,7 +29493,7 @@ Children:
       - Name: Query
         Type: BaseDataVariableType
         DataType: String
-        Value: "SELECT LocalTime, ConditionName, \"Message_en-US\" AS Mensaje, ActiveState_Id, AckedState_Id, ConfirmedState_Id FROM \"RegistroAlarmas\" ORDER BY LocalTime DESC LIMIT 200"
+        Value: "SELECT LocalTime, ConditionName, \"Message_en-US\" AS Mensaje, ActiveState_Id FROM \"RegistroAlarmas\" ORDER BY LocalTime DESC LIMIT 200"
       - Name: Columns
         Type: BaseObjectType
         Children:
@@ -30688,10 +29529,24 @@ Children:
               Type: BaseDataVariableType
               DataType: LocalizedText
               Children:
-              - Name: DynamicLink
-                Type: DynamicLink
-                DataType: NodePath
-                Value: "{Item}/LocalTime"
+              - Name: StringFormatter1
+                Type: StringFormatter
+                Children:
+                - Name: Format
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: {"LocaleId":"en-US","Text":"{0:F}"}
+                - Name: ns=2;Source0
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/LocalTime"
         - Name: Nombre
           Type: DataGridColumn
           Children:
@@ -30842,84 +29697,6 @@ Children:
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
-        - Name: Rec
-          Type: DataGridColumn
-          Children:
-          - Name: Title
-            Type: BaseDataVariableType
-            DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"Reconocida"}
-          - Name: Width
-            Type: BaseDataVariableType
-            DataType: Size
-            Value: 88.0
-          - Name: Visible
-            Type: BaseDataVariableType
-            DataType: Boolean
-            Value: true
-          - Name: HeaderAlignment
-            Type: BaseDataVariableType
-            DataType: TextHorizontalAlignment
-            Value: 1
-          - Name: ContentAlignment
-            Type: BaseVariableType
-            DataType: HorizontalAlignment
-            Value: 2
-          - Name: OrderBy
-            Type: BaseDataVariableType
-            DataType: NodePath
-            Value: "{Item}/AckedState_Id"
-          - Name: DataItemTemplate
-            Type: DataGridImageItemTemplate
-            Children:
-            - Name: Path
-              Type: BaseDataVariableType
-              DataType: ResourceUri
-              Children:
-              - Name: KeyValueConverter1
-                Type: ValueMapConverter
-                Children:
-                - Name: Source
-                  Type: BaseDataVariableType
-                  DataType: BaseDataType
-                  ReferenceType: HasSource
-                  Children:
-                  - Name: DynamicLink
-                    Type: DynamicLink
-                    DataType: NodePath
-                    Value: "{Item}/AckedState_Id"
-                - Name: ns=2;Pairs
-                  Type: BaseObjectType
-                  Children:
-                  - Name: Pair
-                    Type: ValueMapPair
-                    Children:
-                    - Name: Key
-                      Type: BaseDataVariableType
-                      DataType: Boolean
-                      Value: true
-                    - Name: Value
-                      Type: BaseDataVariableType
-                      DataType: ResourceUri
-                      Value: "ns=7;%PROJECTDIR%/HMI/chk_si.svg"
-                  - Name: Pair1
-                    Type: ValueMapPair
-                    Children:
-                    - Name: Key
-                      Type: BaseDataVariableType
-                      DataType: Boolean
-                    - Name: Value
-                      Type: BaseDataVariableType
-                      DataType: ResourceUri
-                      Value: "ns=7;%PROJECTDIR%/HMI/chk_no.svg"
-            - Name: Width
-              Type: BaseDataVariableType
-              DataType: Size
-              Value: 18.0
-            - Name: Height
-              Type: BaseDataVariableType
-              DataType: Size
-              Value: 18.0
       - Name: SelectedItem
         Type: NodePointer
         DataType: NodeId
@@ -30950,7 +29727,7 @@ Children:
         Type: BaseVariableType
         DataType: Size
         ModellingRule: Optional
-        Value: 262.0
+        Value: 658.0
       - Name: LeftMargin
         Type: BaseVariableType
         DataType: Size
@@ -30961,6 +29738,11 @@ Children:
         DataType: Size
         ModellingRule: Optional
         Value: 38.0
+      - Name: AutoRefreshTime
+        Type: BaseDataVariableType
+        DataType: Duration
+        ModellingRule: Optional
+        Value: "0:00:00:05.0000000"
       - Name: Item
         Type: Alias
         DataType: NodeId
@@ -30968,107 +29750,3 @@ Children:
         - Name: Kind
           Type: PropertyType
           DataType: NodeId
-    - Name: Actualizar
-      Type: Button
-      Children:
-      - Name: Text
-        Type: BaseDataVariableType
-        DataType: LocalizedText
-        Value: {"LocaleId":"en-US","Text":"Actualizar"}
-      - Name: Width
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 150.0
-      - Name: Height
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 34.0
-      - Name: LeftMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 878.0
-      - Name: TopMargin
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 308.0
-      - Name: BackgroundColor
-        Type: BaseDataVariableType
-        DataType: Color
-        ModellingRule: Optional
-        Value: "#003478"
-      - Name: TextColor
-        Type: BaseDataVariableType
-        DataType: Color
-        ModellingRule: Optional
-        Value: "#ffffff"
-      - Name: FontSize
-        Type: BaseDataVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 13.0
-      - Name: MouseClickEventHandler1
-        Type: EventHandler
-        Children:
-        - Name: ListenEventType
-          Type: PropertyType
-          DataType: NodeId
-          Value: "/Types/EventTypes/BaseEventType/MouseEvent/MouseClickEvent"
-        - Name: MethodsToCall
-          Type: BaseObjectType
-          Children:
-          - Name: MethodContainer1
-            Type: BaseObjectType
-            Children:
-            - Name: ns=2;ObjectPointer
-              Type: NodePointer
-              DataType: NodeId
-              Children:
-              - Name: Kind
-                Type: PropertyType
-                DataType: NodeId
-                Value: "/Types/ObjectTypes/BaseObjectType"
-              - Name: DynamicLink
-                Type: DynamicLink
-                DataType: NodePath
-                Value: "../../../../../GridHistorial@NodeId"
-                Children:
-                - Name: Mode
-                  Type: BaseVariableType
-                  DataType: DynamicLinkMode
-                  ModellingRule: Optional
-                  Value: 2
-            - Name: ns=2;Method
-              Type: BaseDataVariableType
-              DataType: String
-              Value: "Refresh"
-        - Name: EventArguments
-          Type: MouseClickEvent
-          Children:
-          - Name: EventId
-            Type: PropertyType
-            DataType: ByteString
-          - Name: EventType
-            Type: PropertyType
-            DataType: NodeId
-          - Name: SourceNode
-            Type: PropertyType
-            DataType: NodeId
-          - Name: SourceName
-            Type: PropertyType
-            DataType: String
-          - Name: Time
-            Type: PropertyType
-            DataType: UtcTime
-          - Name: ReceiveTime
-            Type: PropertyType
-            DataType: UtcTime
-          - Name: Message
-            Type: PropertyType
-            DataType: LocalizedText
-          - Name: Severity
-            Type: PropertyType
-            DataType: UInt16

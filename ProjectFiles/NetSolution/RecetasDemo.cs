@@ -1,6 +1,7 @@
 #region Using directives
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using FTOptix.Core;
@@ -25,8 +26,26 @@ public class RecetasDemo : BaseNetLogic
     private const string CarpetaImportar = "Importar";
     private static readonly string[] Tiempos = { "NoTam_MinInicio", "NoTam_MinConfirmacion", "NoTam_MinFinCronometro" };
 
+    /// <summary>
+    /// Campos numéricos del formulario. Cada uno se edita en un TextBox enlazado a Model/Proceso/Campo_{Nombre}
+    /// (texto, se escribe al teclear) y se convierte aquí al parámetro de EditModel. Un SpinBox solo guardaba con Enter.
+    /// </summary>
+    private sealed record Campo(string Nombre, bool Entero, double Maximo, string Etiqueta);
+    private static readonly Campo[] Campos =
+    {
+        new("Carga_TiempoSeg", true, 600, "Carga, segundos de giro"),
+        new("Mezcla_TiempoTotalMin", true, 120, "Mezcla, tiempo total"),
+        new("Chopper_MinEncendido", false, 120, "Choppers, encienden en"),
+        new("Chopper_MinutosUso", false, 120, "Choppers, trabajan"),
+        new("NoTam_MinInicio", false, 120, "Ingrediente no tamizado, empieza en"),
+        new("NoTam_MinConfirmacion", false, 120, "Ingrediente no tamizado, límite para confirmar"),
+        new("NoTam_MinFinCronometro", false, 120, "Ingrediente no tamizado, pausar cronómetro en"),
+        new("Descarga_TiempoMinMin", false, 60, "Descarga, tiempo mínimo"),
+    };
+
     private readonly object bloqueo = new object();
     private readonly List<IUAVariable> observadas = new List<IUAVariable>();
+    private readonly List<(IUAVariable Variable, EventHandler<VariableChangeEventArgs> Manejador)> textos = new();
     private IUAVariable modoOperador;
     private DelayedTask arranque, limpiarMensaje;
     private int intentos;
@@ -34,6 +53,8 @@ public class RecetasDemo : BaseNetLogic
     private IUANode editModel, proceso;
     private Store store;
     private string porEliminar = "";
+    // Código de la receta abierta en el formulario al pulsar Editar ("" si es nueva)
+    private string codigoOriginal = "";
     private DateTime limiteEliminar;
 
     public override void Start()
@@ -54,6 +75,14 @@ public class RecetasDemo : BaseNetLogic
         modoOperador = editModel.GetVariable("Carga_ModoOperador");
         modoOperador.VariableChange += AlCambiarModoOperador;
 
+        foreach (var campo in Campos)
+        {
+            var variable = proceso.GetVariable("Campo_" + campo.Nombre);
+            EventHandler<VariableChangeEventArgs> manejador = (_, e) => AlEscribirCampo(campo, e.NewValue.Value as string);
+            variable.VariableChange += manejador;
+            textos.Add((variable, manejador));
+        }
+
         CerrarFormulario();
         Programar(500);
     }
@@ -64,6 +93,8 @@ public class RecetasDemo : BaseNetLogic
             variable.VariableChange -= AlCambiarTiempo;
         if (modoOperador != null)
             modoOperador.VariableChange -= AlCambiarModoOperador;
+        foreach (var (variable, manejador) in textos)
+            variable.VariableChange -= manejador;
         arranque?.Dispose();
         limpiarMensaje?.Dispose();
     }
@@ -115,7 +146,7 @@ public class RecetasDemo : BaseNetLogic
             porEliminar = "";
             schema.DeleteStoreRecipe(codigo);
             Registrar(codigo, "Eliminar");
-            if (Texto("EditCodigo") == codigo)
+            if (codigoOriginal == codigo)
                 CerrarFormulario();
             Aviso("Receta " + codigo + " eliminada.");
         });
@@ -232,14 +263,37 @@ public class RecetasDemo : BaseNetLogic
 
             bool nueva = (bool)proceso.GetVariable("EditNueva").Value;
             string codigo = Texto("EditCodigo").Trim();
-            Validar(codigo, nueva);
+            LeerCampos();
+            string original = codigoOriginal;
+            bool renombrar = !nueva && codigo != original;
+            // Solo mayúsculas/minúsculas: SQL Server lo considera el mismo código
+            bool mismoCodigo = string.Equals(codigo, original, StringComparison.OrdinalIgnoreCase);
+            Validar(codigo, nueva || (renombrar && !mismoCodigo));
+            if (renombrar)
+                Comprobar(original);
 
-            if (nueva)
+            if (renombrar && mismoCodigo)
+                schema.DeleteStoreRecipe(original);
+            if (nueva || renombrar)
                 schema.CreateStoreRecipe(codigo);
             schema.CopyToStoreRecipe(editModel.NodeId, codigo, CopyErrorPolicy.BestEffortCopy);
+            if (renombrar && !mismoCodigo)
+                schema.DeleteStoreRecipe(original);
+
+            if (renombrar)
+            {
+                string accion = "Renombrar a " + codigo;   // Accion es nvarchar(50)
+                Registrar(original, accion.Length > 50 ? accion.Substring(0, 50) : accion);
+                // La receta en uso conserva sus datos; solo cambia el código que se muestra
+                if (Texto("RecetaCodigo") == original)
+                    Escribir("RecetaCodigo", codigo);
+            }
             Registrar(codigo, nueva ? "Crear" : "Modificar");
             CerrarFormulario();
-            Aviso(nueva ? "Receta " + codigo + " creada." : "Cambios de " + codigo + " guardados. Pulse Usar en máquina para aplicarlos.");
+            if (nueva)
+                Aviso("Receta " + codigo + " creada.");
+            else
+                Aviso((renombrar ? original + " ahora es " + codigo + ". " : "Cambios de " + codigo + " guardados. ") + "Pulse Usar en máquina para aplicarlos.");
         });
     }
 
@@ -266,6 +320,7 @@ public class RecetasDemo : BaseNetLogic
             {
                 foreach (var nombre in Tiempos)
                     Poner(nombre, 0f);
+                MostrarCampos();
             }
         }
     }
@@ -329,22 +384,78 @@ public class RecetasDemo : BaseNetLogic
     private void AbrirFormulario(string codigo, bool nueva, string titulo)
     {
         porEliminar = "";
+        codigoOriginal = nueva ? "" : codigo;
         Escribir("EditCodigo", codigo);
         Escribir("EditNueva", nueva);
         Escribir("EditActivo", true);
         Escribir("EditTitulo", titulo);
+        MostrarCampos();
         ActualizarTextos();
     }
 
     private void CerrarFormulario()
     {
         LimpiarCampos();
+        codigoOriginal = "";
         Escribir("EditCodigo", "");
         Escribir("EditNueva", false);
         Escribir("EditActivo", false);
         Escribir("EditTitulo", TituloVacio);
+        MostrarCampos();
         ActualizarTextos();
     }
+
+    #region Campos numéricos
+    /// <summary>Copia los parámetros de EditModel a los textos del formulario.</summary>
+    private void MostrarCampos()
+    {
+        foreach (var campo in Campos)
+            Escribir("Campo_" + campo.Nombre, Numero(campo.Nombre).ToString("0.##", CultureInfo.InvariantCulture));
+    }
+
+    /// <summary>Al teclear: si el texto es válido, lo pasa a EditModel (actualiza los mm:ss al momento).</summary>
+    private void AlEscribirCampo(Campo campo, string texto)
+    {
+        if (Convertir(campo, texto, out double valor) == null)
+            Asignar(campo, valor);
+    }
+
+    /// <summary>Al guardar: comprueba todos los textos y los pasa a EditModel.</summary>
+    private void LeerCampos()
+    {
+        foreach (var campo in Campos)
+        {
+            string error = Convertir(campo, Texto("Campo_" + campo.Nombre), out double valor);
+            if (error != null)
+                throw new InvalidOperationException(campo.Etiqueta + ": " + error + ".");
+            Asignar(campo, valor);
+        }
+    }
+
+    /// <summary>Acepta coma o punto decimal; vacío vale 0. Devuelve el error o null.</summary>
+    private static string Convertir(Campo campo, string texto, out double valor)
+    {
+        texto = (texto ?? "").Trim().Replace(',', '.');
+        valor = 0;
+        if (texto.Length == 0)
+            return null;
+        if (!double.TryParse(texto, NumberStyles.Float, CultureInfo.InvariantCulture, out valor))
+            return "escriba un número";
+        if (valor < 0 || valor > campo.Maximo)
+            return "debe estar entre 0 y " + campo.Maximo;
+        if (campo.Entero && valor != Math.Floor(valor))
+            return "escriba un número entero";
+        return null;
+    }
+
+    private void Asignar(Campo campo, double valor)
+    {
+        // El texto muestra 2 decimales: no se reescribe un valor como 7.9167 (7:55) si no se cambió
+        if (Math.Abs(Numero(campo.Nombre) - valor) < 0.005)
+            return;
+        Poner(campo.Nombre, campo.Entero ? (object)(int)valor : (float)valor);
+    }
+    #endregion
 
     private void LimpiarCampos()
     {
