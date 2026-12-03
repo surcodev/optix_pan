@@ -2,6 +2,7 @@ Name: DataStores
 Type: DataStoresCategoryFolder
 Children:
 - Name: DB
+  Id: g=8e257333c48ac2c35f008a76b586bd12
   Type: SQLiteStore
   Children:
   - Name: Tables
@@ -264,7 +265,6 @@ Children:
     Type: BaseDataVariableType
     DataType: Boolean
 - Name: DB_SQLSERVER
-  Id: g=c14afca87e4b66389932a2276564b4e0
   Type: ODBCStore
   Children:
   - Name: Tables
