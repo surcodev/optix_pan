@@ -33,6 +33,8 @@ public class SimuladorProceso : BaseNetLogic
     private int estado, ticks;
     private double nivel, nivelIbc, segundosFase, minutosProceso, crono, cronoChopper, segundosVs1, angulo;
     private double segundosBloqueoTamizado, segundosBloqueoDescarga;
+    // Tiempo de proceso desde Tamizado hasta el fin de la descarga; queda fijo al terminar el batch
+    private double segundosCiclo;
     private bool chopperHecho, noTamConfirmada;
     private bool m1, m2, m3, m4, v1, vs1, suspendido;
 
@@ -159,6 +161,9 @@ public class SimuladorProceso : BaseNetLogic
         segundosBloqueoTamizado = Math.Max(0, segundosBloqueoTamizado - PeriodoSeg);
         segundosBloqueoDescarga = Math.Max(0, segundosBloqueoDescarga - PeriodoSeg);
 
+        if (estado != Reposo)
+            segundosCiclo += dt;
+
         switch (estado)
         {
             case Tamizado:
@@ -171,6 +176,10 @@ public class SimuladorProceso : BaseNetLogic
                 AvanzarDescarga(dt);
                 break;
         }
+
+        // Control de la demo: V1 abierta a mano, solo en reposo, para probar el bloqueo de Tamizado
+        if (estado == Reposo && Opcional("SimV1Abierta"))
+            v1 = true;
 
         // Limpieza de la camara de choppers: tiempo real, no acelerado
         vs1 = segundosVs1 > 0;
@@ -237,7 +246,7 @@ public class SimuladorProceso : BaseNetLogic
 
     private void AvanzarDescarga(double dt)
     {
-        // Si se pierde la conexion de la manguera, V1 cierra y la descarga espera
+        // Si se pierde la conexion de la manguera, V1 cierra (Avanzar la pone en false) y la descarga espera
         if (!Bool("SI1"))
         {
             segundosBloqueoDescarga = 1;
@@ -285,7 +294,7 @@ public class SimuladorProceso : BaseNetLogic
     private void Reposar()
     {
         estado = Reposo;
-        nivel = nivelIbc = crono = cronoChopper = minutosProceso = segundosFase = segundosVs1 = 0;
+        nivel = nivelIbc = crono = cronoChopper = minutosProceso = segundosFase = segundosVs1 = segundosCiclo = 0;
         segundosBloqueoTamizado = segundosBloqueoDescarga = 0;
         chopperHecho = noTamConfirmada = false;
     }
@@ -294,6 +303,8 @@ public class SimuladorProceso : BaseNetLogic
     {
         Reposar();
         Escribir("SimFallaM2", false);
+        if (proceso.GetVariable("SimV1Abierta") != null)
+            Escribir("SimV1Abierta", false);
         Escribir("SI1", true);
 
         int[,] inicial = { { 2, 4 }, { 0, 6 }, { 0, 4 } };
@@ -333,6 +344,7 @@ public class SimuladorProceso : BaseNetLogic
         Escribir("CronoMezclaTxt", MinSeg(crono));
         Escribir("CronoChopperTxt", MinSeg(cronoChopper));
         Escribir("CronoDescargaTxt", MinSeg(estado == Descarga ? segundosFase / 60.0 : 0));
+        Escribir("CronoCicloTxt", MinSeg(segundosCiclo / 60.0));
         Escribir("ObjetivoMezclaTxt", "de " + MinSeg(total));
         Escribir("ObjetivoChopperTxt", "de " + MinSeg(RecetaNum("Chopper_MinutosUso")));
         Escribir("ObjetivoDescargaTxt", "mín. " + MinSeg(RecetaNum("Descarga_TiempoMinMin")));
@@ -342,6 +354,11 @@ public class SimuladorProceso : BaseNetLogic
         Escribir("BalizaNaranja", esperando && !vencida);
         Escribir("BalizaRoja", vencida || falla);
         Escribir("PedirConfirmacion", esperando);
+        // Cuenta regresiva para confirmar la carga no tamizada (visible junto al boton Confirmar)
+        if (proceso.GetVariable("ConfirmarRestanteTxt") != null)
+            Escribir("ConfirmarRestanteTxt", vencida
+                ? "¡Tiempo vencido! Confirme ahora"
+                : "Tiempo para confirmar: " + MinSeg(Math.Max(0, RecetaNum("NoTam_MinConfirmacion") - minutosProceso)));
         Escribir("PuedeTamizar", estado == Reposo);
         Escribir("PuedeMezclar", estado == CargaCompleta);
         Escribir("PuedeDescargar", estado == MezclaFin);
@@ -448,6 +465,9 @@ public class SimuladorProceso : BaseNetLogic
     }
 
     private bool Bool(string nombre) => (bool)proceso.GetVariable(nombre).Value;
+
+    /// <summary>Como Bool, pero false si la variable no existe en el modelo.</summary>
+    private bool Opcional(string nombre) => proceso.GetVariable(nombre) is IUAVariable v && (bool)v.Value;
 
     private int Entero(string nombre) => (int)proceso.GetVariable(nombre).Value;
 

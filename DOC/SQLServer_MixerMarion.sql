@@ -3,7 +3,8 @@
    Base de datos: optix
 
    - Se puede ejecutar varias veces: crea solo lo que falta.
-   - No borra ni modifica tablas o recetas que ya existan.
+   - No borra ni modifica tablas o recetas que ya existan. Única excepción:
+     en RegistroAlarmas quita las columnas que el HMI ya no registra (sección 3).
    - No cambie los nombres de tablas ni de columnas: Optix los busca tal cual.
    - Las columnas que empiezan con "/" son los parámetros de la receta.
    ============================================================================ */
@@ -71,21 +72,40 @@ GO
 
 /* ---------------------------------------------------------------------------
    3. Historial de alarmas
+      Solo las columnas que usa la pantalla Alarmas.
+      Time = hora UTC (la pantalla la muestra en hora local); LocalTime = hora local.
    --------------------------------------------------------------------------- */
 IF OBJECT_ID(N'dbo.RegistroAlarmas', N'U') IS NULL
 CREATE TABLE dbo.RegistroAlarmas
 (
     [ActiveState_Id]    bit NULL,
-    [AckedState_Id]     bit NULL,
-    [ConfirmedState_Id] bit NULL,
     [ConditionName]     nvarchar(200) NULL,
-    [EnabledState_Id]   bit NULL,
-    [SourceName]        nvarchar(200) NULL,
-    [Time]              datetime NULL,
     [Message_en-US]     nvarchar(500) NULL,
-    [Severity]          int NULL,
+    [Time]              datetime NULL,
     [LocalTime]         datetime NULL
 );
+GO
+-- Time se quitó en una versión intermedia: se vuelve a crear si falta
+IF COL_LENGTH(N'dbo.RegistroAlarmas', N'Time') IS NULL
+    ALTER TABLE dbo.RegistroAlarmas ADD [Time] datetime NULL;
+GO
+-- Bases creadas con una versión anterior: quita las columnas que ya no se registran
+-- (y sus restricciones DEFAULT, si las hubiera). Sus datos se pierden.
+DECLARE @sql nvarchar(max) = N'';
+SELECT @sql += N'ALTER TABLE dbo.RegistroAlarmas DROP CONSTRAINT ' + QUOTENAME(d.name) + N';'
+FROM sys.default_constraints d
+JOIN sys.columns c ON c.object_id = d.parent_object_id AND c.column_id = d.parent_column_id
+WHERE d.parent_object_id = OBJECT_ID(N'dbo.RegistroAlarmas')
+  AND c.name IN (N'AckedState_Id', N'ConfirmedState_Id', N'EnabledState_Id', N'SourceName', N'Severity');
+SELECT @sql += N'ALTER TABLE dbo.RegistroAlarmas DROP COLUMN ' + QUOTENAME(c.name) + N';'
+FROM sys.columns c
+WHERE c.object_id = OBJECT_ID(N'dbo.RegistroAlarmas')
+  AND c.name IN (N'AckedState_Id', N'ConfirmedState_Id', N'EnabledState_Id', N'SourceName', N'Severity');
+IF @sql <> N''
+BEGIN
+    EXEC sys.sp_executesql @sql;
+    ALTER TABLE dbo.RegistroAlarmas REBUILD;   -- libera el espacio de las columnas quitadas
+END
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'dbo.RegistroAlarmas') AND name = N'IX_RegistroAlarmas_LocalTime')
     CREATE INDEX IX_RegistroAlarmas_LocalTime ON dbo.RegistroAlarmas ([LocalTime]);

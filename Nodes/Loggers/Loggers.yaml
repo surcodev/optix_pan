@@ -383,38 +383,18 @@ Children:
       Type: EventFieldPath
       DataType: NodePath
       Value: "0:ActiveState/0:Id"
-    - Name: AckedState_Id
-      Type: EventFieldPath
-      DataType: NodePath
-      Value: "0:AckedState/0:Id"
-    - Name: ConfirmedState_Id
-      Type: EventFieldPath
-      DataType: NodePath
-      Value: "0:ConfirmedState/0:Id"
     - Name: ConditionName
       Type: EventFieldPath
       DataType: NodePath
       Value: "0:ConditionName"
-    - Name: EnabledState_Id
-      Type: EventFieldPath
-      DataType: NodePath
-      Value: "0:EnabledState/0:Id"
-    - Name: SourceName
-      Type: EventFieldPath
-      DataType: NodePath
-      Value: "0:SourceName"
-    - Name: Time
-      Type: EventFieldPath
-      DataType: NodePath
-      Value: "0:Time"
     - Name: Message
       Type: EventFieldPath
       DataType: NodePath
       Value: "0:Message"
-    - Name: Severity
+    - Name: Time
       Type: EventFieldPath
       DataType: NodePath
-      Value: "0:Severity"
+      Value: "0:Time"
     - Name: LocalTime
       Type: EventFieldPath
       DataType: NodePath
@@ -448,30 +428,15 @@ Children:
     - Name: ActiveState_Id
       Type: BaseDataVariableType
       DataType: Boolean
-    - Name: AckedState_Id
-      Type: BaseDataVariableType
-      DataType: Boolean
-    - Name: ConfirmedState_Id
-      Type: BaseDataVariableType
-      DataType: Boolean
     - Name: ConditionName
       Type: BaseDataVariableType
       DataType: String
-    - Name: EnabledState_Id
-      Type: BaseDataVariableType
-      DataType: Boolean
-    - Name: SourceName
-      Type: BaseDataVariableType
-      DataType: String
-    - Name: Time
-      Type: BaseDataVariableType
-      DataType: UtcTime
     - Name: Message
       Type: BaseDataVariableType
       DataType: LocalizedText
-    - Name: Severity
+    - Name: Time
       Type: BaseDataVariableType
-      DataType: UInt16
+      DataType: UtcTime
     - Name: LocalTime
       Type: BaseDataVariableType
       DataType: TimeZoneDataType
@@ -494,32 +459,6 @@ Children:
           Type: BaseVariableType
           DataType: DynamicLinkMode
           Value: 2
-    - Name: AckedState_Id
-      Type: EventFieldToLog
-      DataType: Boolean
-      Children:
-      - Name: DataBind
-        Type: DynamicLink
-        DataType: NodePath
-        Value: "../../EventArguments/AckedState_Id"
-        Children:
-        - Name: Mode
-          Type: BaseVariableType
-          DataType: DynamicLinkMode
-          Value: 2
-    - Name: ConfirmedState_Id
-      Type: EventFieldToLog
-      DataType: Boolean
-      Children:
-      - Name: DataBind
-        Type: DynamicLink
-        DataType: NodePath
-        Value: "../../EventArguments/ConfirmedState_Id"
-        Children:
-        - Name: Mode
-          Type: BaseVariableType
-          DataType: DynamicLinkMode
-          Value: 2
     - Name: ConditionName
       Type: EventFieldToLog
       DataType: String
@@ -528,45 +467,6 @@ Children:
         Type: DynamicLink
         DataType: NodePath
         Value: "../../EventArguments/ConditionName"
-        Children:
-        - Name: Mode
-          Type: BaseVariableType
-          DataType: DynamicLinkMode
-          Value: 2
-    - Name: EnabledState_Id
-      Type: EventFieldToLog
-      DataType: Boolean
-      Children:
-      - Name: DataBind
-        Type: DynamicLink
-        DataType: NodePath
-        Value: "../../EventArguments/EnabledState_Id"
-        Children:
-        - Name: Mode
-          Type: BaseVariableType
-          DataType: DynamicLinkMode
-          Value: 2
-    - Name: SourceName
-      Type: EventFieldToLog
-      DataType: String
-      Children:
-      - Name: DataBind
-        Type: DynamicLink
-        DataType: NodePath
-        Value: "../../EventArguments/SourceName"
-        Children:
-        - Name: Mode
-          Type: BaseVariableType
-          DataType: DynamicLinkMode
-          Value: 2
-    - Name: Time
-      Type: EventFieldToLog
-      DataType: UtcTime
-      Children:
-      - Name: DataBind
-        Type: DynamicLink
-        DataType: NodePath
-        Value: "../../EventArguments/Time"
         Children:
         - Name: Mode
           Type: BaseVariableType
@@ -585,14 +485,14 @@ Children:
           Type: BaseVariableType
           DataType: DynamicLinkMode
           Value: 2
-    - Name: Severity
+    - Name: Time
       Type: EventFieldToLog
-      DataType: UInt16
+      DataType: UtcTime
       Children:
       - Name: DataBind
         Type: DynamicLink
         DataType: NodePath
-        Value: "../../EventArguments/Severity"
+        Value: "../../EventArguments/Time"
         Children:
         - Name: Mode
           Type: BaseVariableType

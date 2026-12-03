@@ -21,13 +21,14 @@ internal static class HistorialPdf
     // Igual que Digital/Grafico: cada señal en su carril (T_*), arriba = activa (SimuladorProceso.Carril)
     private static readonly (int Columna, string Nombre, string Color, int Carril)[] Senales =
     {
-        (1, "M1", "#003478", 4), (2, "M2", "#25aae1", 3), (3, "SC1", "#ff9100", 2), (4, "V1", "#1fae66", 1), (5, "SI1", "#7a4fbf", 0),
+        // Columna = posición en HistorialProceso.Columnas
+        (1, "M1", "#003478", 4), (2, "M2", "#25aae1", 3), (6, "SC1", "#ff9100", 2), (7, "V1", "#1fae66", 1), (8, "SI1", "#7a4fbf", 0),
     };
 
     // Igual que Cronos/Grafico
     private static readonly (int Columna, string Nombre, string Color)[] Cronos =
     {
-        (6, "M2", "#25aae1"), (7, "M3", "#d7263d"), (8, "M4", "#ff9100"),
+        (3, "M2", "#25aae1"), (4, "M3", "#d7263d"), (5, "M4", "#ff9100"),
     };
 
     private sealed class Serie
