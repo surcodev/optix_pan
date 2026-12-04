@@ -8,19 +8,24 @@
     "net8.0": []
   },
   "packageFolders": {
-    "C:\\Users\\FLEXCONTROL\\.nuget\\packages\\": {}
+    "C:\\Users\\noroot\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\FLEXCONTROL\\Documents\\Rockwell Automation\\FactoryTalk Optix\\Projects\\temp1\\ProjectFiles\\NetSolution\\temp1.csproj",
+      "projectUniqueName": "E:\\OPTIX\\PROJECTS\\optix_pan\\ProjectFiles\\NetSolution\\temp1.csproj",
       "projectName": "temp1",
-      "projectPath": "C:\\Users\\FLEXCONTROL\\Documents\\Rockwell Automation\\FactoryTalk Optix\\Projects\\temp1\\ProjectFiles\\NetSolution\\temp1.csproj",
-      "packagesPath": "C:\\Users\\FLEXCONTROL\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\FLEXCONTROL\\Documents\\Rockwell Automation\\FactoryTalk Optix\\Projects\\temp1\\ProjectFiles\\NetSolution\\obj\\",
+      "projectPath": "E:\\OPTIX\\PROJECTS\\optix_pan\\ProjectFiles\\NetSolution\\temp1.csproj",
+      "packagesPath": "C:\\Users\\noroot\\.nuget\\packages\\",
+      "outputPath": "E:\\OPTIX\\PROJECTS\\optix_pan\\ProjectFiles\\NetSolution\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "C:\\Users\\FLEXCONTROL\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\noroot\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -42,7 +47,7 @@
         ]
       },
       "restoreAuditProperties": {
-        "enableAudit": "true",
+        "enableAudit": "false",
         "auditLevel": "low",
         "auditMode": "direct"
       }
@@ -66,7 +71,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\Rockwell Automation\\FactoryTalk Optix\\Studio 1.8.1.27\\Tools\\DotNetSdk\\sdk\\8.0.425/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "E:\\OPTIX\\Studio 1.8.1.27\\Tools\\DotNetSdk\\sdk\\8.0.425/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
