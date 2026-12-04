@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .sub   { font-size: 13px; fill: #475569; }
+      .box   { font-size: 15px; font-weight: 600; fill: #0f172a; }
+      .small { font-size: 12px; fill: #334155; }
+      .white { fill: #ffffff; font-weight: 600; }
+      .lbl   { font-size: 12px; fill: #475569; font-style: italic; }
+      .line  { stroke: #334155; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="760" fill="#f8fafc"/>
+  <text x="450" y="38" text-anchor="middle" class="title">Conexiones de la Demo &#8212; HMI Mezcladora Marion</text>
+  <text x="450" y="60" text-anchor="middle" class="sub">Versi&#243;n local (branch sqlite-local)</text>
+
+  <!-- Usuarios -->
+  <rect x="80" y="90" width="300" height="80" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="230" y="122" text-anchor="middle" class="box">&#128119; Pantalla HMI local</text>
+  <text x="230" y="146" text-anchor="middle" class="small">Operario / Admin en el equipo</text>
+
+  <rect x="520" y="90" width="300" height="80" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="670" y="122" text-anchor="middle" class="box">&#127760; Navegador web</text>
+  <text x="670" y="146" text-anchor="middle" class="small">Operario / Admin remoto (Chrome...)</text>
+
+  <!-- Flechas usuarios -> app -->
+  <path class="line" d="M230,170 L230,250 L400,250 L400,290" marker-end="url(#arrow)"/>
+  <text x="248" y="210" class="lbl">nativo</text>
+  <path class="line" d="M670,170 L670,250 L500,250 L500,290" marker-end="url(#arrow)"/>
+  <text x="600" y="210" text-anchor="end" class="lbl">https://IP:8443</text>
+
+  <text x="300" y="245" text-anchor="middle" class="small">NativePresentationEngine</text>
+  <text x="600" y="245" text-anchor="middle" class="small">WebPresentationEngine</text>
+
+  <!-- App HMI -->
+  <rect x="200" y="290" width="500" height="150" rx="14" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <text x="450" y="322" text-anchor="middle" class="white" font-size="18">APLICACI&#211;N HMI (FactoryTalk Optix)</text>
+  <text x="450" y="352" text-anchor="middle" fill="#cbd5e1" font-size="13">Recetas &#8226; Alarmas &#8226; Tendencias &#8226; Historial</text>
+  <text x="450" y="378" text-anchor="middle" fill="#cbd5e1" font-size="13">Simulador de proceso (NetLogic)</text>
+  <rect x="270" y="394" width="360" height="30" rx="6" fill="#7f1d1d"/>
+  <text x="450" y="414" text-anchor="middle" class="white" font-size="12">&#9888; SIN PLC real &#8212; CommDrivers vac&#237;o (proceso simulado)</text>
+
+  <!-- Flecha app -> db -->
+  <path class="line" d="M450,440 L450,500" marker-end="url(#arrow)"/>
+  <text x="462" y="475" class="lbl">lee / escribe</text>
+
+  <!-- DB SQLite -->
+  <rect x="250" y="500" width="400" height="130" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="450" y="532" text-anchor="middle" class="box" font-size="17">&#128190; Base de datos SQLite (local)</text>
+  <text x="450" y="556" text-anchor="middle" class="small">DataStores/DB &#8212; archivo en el mismo equipo, sin servidor</text>
+  <text x="450" y="584" text-anchor="middle" class="small">Recetas &#8226; Historial de proceso &#8226; Alarmas &#8226; Tendencias</text>
+  <text x="450" y="612" text-anchor="middle" class="sub">El runtime crea el archivo al primer arranque</text>
+
+  <!-- SQL Server apagado -->
+  <rect x="250" y="660" width="400" height="70" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="450" y="690" text-anchor="middle" fill="#64748b" font-size="15" font-weight="600">SQL Server 2022 (DB_SQLSERVER / FlexDSN)</text>
+  <text x="450" y="712" text-anchor="middle" fill="#94a3b8" font-size="12">EXISTE pero DESCONECTADO en esta demo (solo en versi&#243;n &#8220;main&#8221;)</text>
+</svg>
